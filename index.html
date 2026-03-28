@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAGMA x eduSYMS - Unified Digital Learning Future</title>
+    <meta name="description" content="Premium proposal to migrate from Moodle to eduSYMS and create one intelligent platform for learning, assessment, reporting, compliance, and growth.">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/src/styles/globals.css?v=1.3.0">
+    <link rel="stylesheet" href="/src/styles/components.css?v=1.3.0">
+    <link rel="stylesheet" href="/src/styles/animations.css?v=1.3.0">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/public/favicon.ico">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="SAGMA x eduSYMS - Unified Digital Learning Future">
+    <meta property="og:description" content="Transform SAGMA into a unified digital academic ecosystem">
+    <meta property="og:type" content="website">
+    
+    <!-- Theme -->
+    <meta name="theme-color" content="#90c23b">
+
+    <!-- OTP gate: hide content immediately if not verified -->
+    <script>
+      (function(){
+        var isPrint=window.location.search.indexOf('_print=s3cur3')!==-1;
+        if(isPrint){document.documentElement.setAttribute('data-theme','light');return;}
+        try{var d=JSON.parse(sessionStorage.getItem('sagma_otp_verified')||'{}');if(!(d.verified===true&&d.ts&&(Date.now()-d.ts<1800000)&&(!d.lastActivity||(Date.now()-d.lastActivity<300000)))){document.documentElement.classList.add('otp-locked');}}catch(e){document.documentElement.classList.add('otp-locked');}
+      })();
+    </script>
+    <style>.otp-locked main,.otp-locked .navbar,.otp-locked .footer,.otp-locked #loading-screen{display:none!important;}.otp-locked #otp-gate{display:flex!important;}</style>
+    <style id="print-mode-css">
+      /* === PRINT PDF MODE === */
+      /* 1. Override ALL CSS custom properties to light-mode values */
+      html[data-print-pdf] {
+        --dark-bg: #ffffff !important;
+        --darker-bg: #f5f5f5 !important;
+        --lighter-bg: #ffffff !important;
+        --card-bg: #f8f8f8 !important;
+        --glass-bg: rgba(0,0,0,0.03) !important;
+        --glass-border: rgba(0,0,0,0.12) !important;
+        --surface-1: #ffffff !important;
+        --surface-2: #f8f9fb !important;
+        --surface-3: #f0f2f5 !important;
+        --text-primary: #1a1a2e !important;
+        --text-secondary: #444455 !important;
+        --text-muted: #666677 !important;
+        --gradient-dark: none !important;
+        --gradient-glass: none !important;
+        --gradient-hero: none !important;
+        background: #fff !important;
+      }
+      /* 2. Nuclear text color override for EVERY element */
+      html[data-print-pdf] * {
+        font-family: 'Poppins', sans-serif !important;
+        color: #333 !important;
+        border-color: rgba(0,0,0,0.1) !important;
+        background-image: none !important;
+      }
+      html[data-print-pdf] body {
+        background: #fff !important;
+        padding: 0 !important;
+      }
+      /* 3. Headings darker */
+      html[data-print-pdf] h1, html[data-print-pdf] h2, html[data-print-pdf] h3,
+      html[data-print-pdf] h4, html[data-print-pdf] h5, html[data-print-pdf] h6 {
+        color: #111 !important;
+      }
+      /* 4. Green accent elements */
+      html[data-print-pdf] .text-gradient {
+        background: none !important;
+        -webkit-background-clip: unset !important;
+        background-clip: unset !important;
+        -webkit-text-fill-color: #4a8313 !important;
+        color: #4a8313 !important;
+      }
+      html[data-print-pdf] .cost-amount, html[data-print-pdf] .total-amount,
+      html[data-print-pdf] .metric-value, html[data-print-pdf] .retainer-price,
+      html[data-print-pdf] .tier-total-price, html[data-print-pdf] .cost-phase-name,
+      html[data-print-pdf] .phase-duration, html[data-print-pdf] .tier-check,
+      html[data-print-pdf] .retainer-feature .check, html[data-print-pdf] .platform-edusyms,
+      html[data-print-pdf] .tier-timeline-value, html[data-print-pdf] .tier-retainer-price,
+      html[data-print-pdf] .brand-edusyms {
+        color: #4a8313 !important;
+      }
+      /* 5. Hide non-printable elements */
+      html[data-print-pdf] #otp-gate, html[data-print-pdf] .otp-gate,
+      html[data-print-pdf] .navbar, html[data-print-pdf] #loading-screen,
+      html[data-print-pdf] .loading-screen, html[data-print-pdf] .hero-background,
+      html[data-print-pdf] .gradient-orb, html[data-print-pdf] .floating-cards,
+      html[data-print-pdf] .hero-actions, html[data-print-pdf] .hero-visual,
+      html[data-print-pdf] .cta-actions, html[data-print-pdf] .cta-pdf,
+      html[data-print-pdf] button, html[data-print-pdf] .modal-overlay,
+      html[data-print-pdf] footer, html[data-print-pdf] .scroll-progress,
+      html[data-print-pdf] .demo-tabs, html[data-print-pdf] .demo-tab,
+      html[data-print-pdf] .journey-tab, html[data-print-pdf] .tab-navigation,
+      html[data-print-pdf] .tab-btn, html[data-print-pdf] .generate-btn,
+      html[data-print-pdf] .tier-cta, html[data-print-pdf] .tier-cta-primary {
+        display: none !important;
+      }
+      /* 6. Backgrounds for sections and cards */
+      html[data-print-pdf] section { background: transparent !important; padding: 20px 0 !important; border-bottom: 1px solid #ddd !important; }
+      html[data-print-pdf] .hero { background: transparent !important; }
+      html[data-print-pdf] .feature-card, html[data-print-pdf] .benefit-card,
+      html[data-print-pdf] .benefit-item, html[data-print-pdf] .cost-card,
+      html[data-print-pdf] .tier-card, html[data-print-pdf] .metric-card,
+      html[data-print-pdf] .retainer-card, html[data-print-pdf] .demo-screen,
+      html[data-print-pdf] .arch-layer, html[data-print-pdf] .journey-feature,
+      html[data-print-pdf] .pain-point, html[data-print-pdf] .module,
+      html[data-print-pdf] .expedited-highlight, html[data-print-pdf] .dashboard-card,
+      html[data-print-pdf] .benefit, html[data-print-pdf] .layer {
+        background: #f8f8f8 !important;
+        border: 1px solid #ddd !important;
+        border-radius: 8px !important;
+      }
+      html[data-print-pdf] .kanban-board { background: #f5f5f5 !important; }
+      html[data-print-pdf] .kanban-track { background: #eee !important; }
+      html[data-print-pdf] .kanban-bar { color: #fff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      html[data-print-pdf] .costs-total { background: #f0f7e4 !important; border: 2px solid #4a8313 !important; }
+      html[data-print-pdf] .retainer-card { background: #f0f7e4 !important; border-color: #90c23b !important; }
+      html[data-print-pdf] .tier-timeline-bar { background: #f0f7e4 !important; border-color: #90c23b !important; }
+      html[data-print-pdf] .tier-retainer { background: #f0f7e4 !important; border-color: #c5e08a !important; }
+      html[data-print-pdf] .tier-featured { border-color: #90c23b !important; }
+      html[data-print-pdf] .tier-badge { background: #4a8313 !important; color: #fff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      html[data-print-pdf] .phase-number { background: #4a8313 !important; color: #fff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      html[data-print-pdf] .progress-fill { background: #90c23b !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      html[data-print-pdf] .component { background: #eee !important; }
+      /* 7. Force all hidden panels/content visible */
+      html[data-print-pdf] .journey-panel { display: block !important; }
+      html[data-print-pdf] .journey-content { display: block !important; background: transparent !important; border: none !important; }
+      html[data-print-pdf] .demo-panel { display: block !important; }
+      html[data-print-pdf] .demo-panels { display: block !important; background: transparent !important; border: none !important; }
+      html[data-print-pdf] .screen-header { background: transparent !important; }
+      /* 8. Grids */
+      html[data-print-pdf] .features-grid, html[data-print-pdf] .benefits-grid,
+      html[data-print-pdf] .value-metrics, html[data-print-pdf] .metrics-grid,
+      html[data-print-pdf] .platform-modules, html[data-print-pdf] .user-types {
+        display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important;
+      }
+      html[data-print-pdf] .tier-grid { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 12px !important; }
+      html[data-print-pdf] .journey-features { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+      html[data-print-pdf] .layer-components { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; }
+      html[data-print-pdf] .challenge-comparison { display: grid !important; grid-template-columns: 1fr auto 1fr !important; gap: 16px !important; }
+      /* 9. MillMath & demo */
+      html[data-print-pdf] .millmath { background: transparent !important; }
+      html[data-print-pdf] .final-cta { background: transparent !important; }
+      html[data-print-pdf] .ecosystem-core { background: transparent !important; }
+      /* 10. Layout collapse for compact PDF */
+      html[data-print-pdf] .hero {
+        min-height: auto !important;
+        height: auto !important;
+        padding: 30px 0 20px !important;
+        display: block !important;
+      }
+      html[data-print-pdf] .hero-content {
+        display: block !important;
+        padding: 0 !important;
+      }
+      html[data-print-pdf] .hero-title { font-size: 28px !important; margin-bottom: 10px !important; }
+      html[data-print-pdf] .hero-subtitle { font-size: 16px !important; margin-bottom: 10px !important; max-width: 100% !important; }
+      html[data-print-pdf] section {
+        padding: 16px 0 !important;
+        min-height: auto !important;
+      }
+      html[data-print-pdf] .container { padding: 0 !important; max-width: 100% !important; }
+      html[data-print-pdf] .section-header { margin-bottom: 14px !important; }
+      html[data-print-pdf] .section-title { font-size: 20px !important; margin-bottom: 4px !important; }
+      html[data-print-pdf] .section-subtitle { font-size: 13px !important; margin-bottom: 10px !important; }
+      html[data-print-pdf] h3 { font-size: 16px !important; margin-bottom: 6px !important; }
+      html[data-print-pdf] p { margin-bottom: 6px !important; font-size: 13px !important; line-height: 1.5 !important; }
+      html[data-print-pdf] .animate-on-scroll { opacity: 1 !important; transform: none !important; }
+      /* Reduce card spacing */
+      html[data-print-pdf] .feature-card, html[data-print-pdf] .benefit-card,
+      html[data-print-pdf] .benefit-item, html[data-print-pdf] .cost-card,
+      html[data-print-pdf] .tier-card, html[data-print-pdf] .metric-card,
+      html[data-print-pdf] .journey-feature, html[data-print-pdf] .pain-point,
+      html[data-print-pdf] .module, html[data-print-pdf] .expedited-highlight {
+        padding: 10px !important;
+        margin-bottom: 6px !important;
+      }
+      /* Timeline compact */
+      html[data-print-pdf] .timeline-container { display: block !important; }
+      html[data-print-pdf] .timeline-line { display: none !important; }
+      html[data-print-pdf] .timeline-phase { margin-bottom: 10px !important; padding: 8px !important; }
+      /* Kanban compact */
+      html[data-print-pdf] .kanban-board { padding: 10px !important; }
+      /* Tier cards compact */
+      html[data-print-pdf] .tier-card { padding: 14px !important; }
+      html[data-print-pdf] .tier-card h3 { font-size: 18px !important; }
+      /* Expedited section */
+      html[data-print-pdf] .expedited-summary { display: flex !important; gap: 10px !important; }
+      html[data-print-pdf] .expedited-highlight { flex: 1 !important; }
+    </style>
+    <script>
+      if(window.location.search.indexOf('_print=s3cur3')!==-1){document.documentElement.setAttribute('data-print-pdf','');}
+    </script>
+</head>
+<body>
+    <!-- OTP Gate -->
+    <div id="otp-gate" class="otp-gate" style="display:none;">
+        <div class="otp-gate-inner">
+            <div class="otp-card">
+                <div class="otp-logo">
+                    <span class="brand-edusyms">edu</span><span class="brand-syms">SYMS</span>
+                    <span class="brand-x">×</span>
+                    <span class="brand-sagma">SAGMA</span>
+                </div>
+                <div class="otp-shield">🔒</div>
+                <h2 class="otp-title">Protected Proposal</h2>
+                <p class="otp-subtitle">This document is confidential. Verify your identity via WhatsApp to continue.</p>
+
+                <div id="otp-error" class="otp-error" style="display:none;"></div>
+
+                <!-- Step 1: Phone number -->
+                <div id="otp-step-phone" class="otp-step">
+                    <label class="otp-label" for="otp-phone">WhatsApp Number</label>
+                    <div class="otp-phone-row">
+                        <span class="otp-prefix">+27</span>
+                        <input type="tel" id="otp-phone" class="otp-phone-input" placeholder="76 263 6000" maxlength="15" autocomplete="tel">
+                    </div>
+                    <button id="otp-send" class="otp-btn otp-btn-primary">Send Verification Code</button>
+                    <p class="otp-hint">You'll receive a 6-digit code on WhatsApp</p>
+                </div>
+
+                <!-- Step 2: OTP entry -->
+                <div id="otp-step-code" class="otp-step" style="display:none;">
+                    <p class="otp-sent-to">Code sent to <strong id="otp-phone-display"></strong></p>
+                    <div class="otp-digits">
+                        <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 1">
+                        <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 2">
+                        <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 3">
+                        <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 4">
+                        <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 5">
+                        <input type="text" class="otp-digit" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 6">
+                    </div>
+                    <button id="otp-verify" class="otp-btn otp-btn-primary">Verify &amp; View Proposal</button>
+                    <div class="otp-actions">
+                        <button id="otp-resend" class="otp-btn-link" disabled>Resend in 60s</button>
+                        <button id="otp-back" class="otp-btn-link">Change Number</button>
+                    </div>
+                </div>
+
+                <div class="otp-footer-text">
+                    <span>🔐 Secured by</span>
+                    <strong>Cloudflare</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <div class="logo-spinner"></div>
+            </div>
+            <p>Preparing your proposal experience...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="brand-logo">
+                    <span class="brand-edusyms">edu</span><span class="brand-syms">SYMS</span>
+                </div>
+                <span class="brand-x">×</span>
+                <span class="brand-sagma">SAGMA</span>
+            </div>
+            
+            <div class="nav-menu" id="nav-menu">
+                <a href="#overview" class="nav-link">Overview</a>
+                <a href="#challenge" class="nav-link">The Challenge</a>
+                <a href="#vision" class="nav-link">Vision</a>
+                <a href="#proposal" class="nav-link">Proposal</a>
+                <a href="#timeline" class="nav-link">Timeline</a>
+                <a href="#expedited" class="nav-link">Investment</a>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <span class="theme-icon-dark">🌙</span>
+                    <span class="theme-icon-light">☀️</span>
+                </button>
+                <button class="nav-cta" onclick="openBookingModal()">Schedule Call</button>
+            </div>
+            
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="hero-background">
+                <div class="gradient-orb orb-1"></div>
+                <div class="gradient-orb orb-2"></div>
+                <div class="gradient-orb orb-3"></div>
+                <div class="floating-cards">
+                    <div class="floating-card card-1">
+                        <div class="card-header">
+                            <div class="card-icon">📊</div>
+                            <span>Analytics</span>
+                        </div>
+                        <div class="card-value">98%</div>
+                        <div class="card-label">Success Rate</div>
+                    </div>
+                    <div class="floating-card card-2">
+                        <div class="card-header">
+                            <div class="card-icon">👥</div>
+                            <span>Students</span>
+                        </div>
+                        <div class="card-value">2.5K</div>
+                        <div class="card-label">Active Learners</div>
+                    </div>
+                    <div class="floating-card card-3">
+                        <div class="card-header">
+                            <div class="card-icon">📚</div>
+                            <span>Courses</span>
+                        </div>
+                        <div class="card-value">150+</div>
+                        <div class="card-label">Digital Programs</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        SAGMA's Unified<br>
+                        <span class="text-gradient">Digital Learning Future</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        A premium proposal to migrate from Moodle to eduSYMS and create one intelligent platform for learning, assessment, reporting, compliance, and growth.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn-primary" onclick="scrollToSection('proposal')">
+                            View Proposal
+                            <span class="btn-arrow">→</span>
+                        </button>
+                        <button class="btn-secondary" onclick="openBookingModal()">
+                            Book Strategy Session
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="video-showcase">
+                        <div class="video-badge">
+                            <span class="video-badge-dot"></span>
+                            Watch Overview
+                        </div>
+                        <div class="video-frame">
+                            <iframe 
+                                src="https://www.youtube.com/embed/iYYKAK6h7YM?rel=0&modestbranding=1" 
+                                title="eduSYMS Platform Overview" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen
+                                loading="lazy">
+                            </iframe>
+                        </div>
+                        <div class="video-caption">See eduSYMS in action — 2 min overview</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Challenge Section -->
+        <section id="challenge" class="challenge">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">The Challenge</h2>
+                    <p class="section-subtitle">Current pain points holding SAGMA back</p>
+                </div>
+                
+                <div class="challenge-comparison">
+                    <div class="current-state">
+                        <h3>Current State</h3>
+                        <div class="pain-points">
+                            <div class="pain-point">
+                                <div class="pain-icon">⚠️</div>
+                                <div class="pain-content">
+                                    <h4>Moodle + eduSYMS Split</h4>
+                                    <p>Fragmented systems creating duplicate work and data silos</p>
+                                </div>
+                            </div>
+                            <div class="pain-point">
+                                <div class="pain-icon">🔄</div>
+                                <div class="pain-content">
+                                    <h4>Manual Recapturing</h4>
+                                    <p>Staff spend hours transferring data between systems</p>
+                                </div>
+                            </div>
+                            <div class="pain-point">
+                                <div class="pain-icon">🔍</div>
+                                <div class="pain-content">
+                                    <h4>Limited Visibility</h4>
+                                    <p>No single source of truth for reporting and insights</p>
+                                </div>
+                            </div>
+                            <div class="pain-point">
+                                <div class="pain-icon">📱</div>
+                                <div class="pain-content">
+                                    <h4>Poor Mobile Experience</h4>
+                                    <p>Students struggle with outdated interfaces</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="vs-divider">
+                        <div class="vs-circle">VS</div>
+                    </div>
+                    
+                    <div class="future-state">
+                        <h3>Future State</h3>
+                        <div class="benefits">
+                            <div class="benefit">
+                                <div class="benefit-icon">✨</div>
+                                <div class="benefit-content">
+                                    <h4>Unified Platform</h4>
+                                    <p>One seamless experience for all users</p>
+                                </div>
+                            </div>
+                            <div class="benefit">
+                                <div class="benefit-icon">🤖</div>
+                                <div class="benefit-content">
+                                    <h4>Automated Workflows</h4>
+                                    <p>Intelligent processes save time and reduce errors</p>
+                                </div>
+                            </div>
+                            <div class="benefit">
+                                <div class="benefit-icon">📊</div>
+                                <div class="benefit-content">
+                                    <h4>Real-time Insights</h4>
+                                    <p>Comprehensive reporting at your fingertips</p>
+                                </div>
+                            </div>
+                            <div class="benefit">
+                                <div class="benefit-icon">🚀</div>
+                                <div class="benefit-content">
+                                    <h4>Modern Experience</h4>
+                                    <p>Beautiful, intuitive interface for all devices</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Vision Section -->
+        <section id="vision" class="vision">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">The Vision</h2>
+                    <p class="section-subtitle">One Seamless Academic Operating System</p>
+                </div>
+                
+                <div class="vision-platform">
+                    <div class="platform-center">
+                        <div class="platform-logo">
+                            <span class="platform-edusyms">eduSYMS</span>
+                        </div>
+                        <div class="platform-tagline">Unified Academic Platform</div>
+                    </div>
+                    
+                    <div class="platform-modules">
+                        <div class="module module-sis">
+                            <div class="module-icon">🎓</div>
+                            <h3>Student Information</h3>
+                            <p>Complete student lifecycle management</p>
+                        </div>
+                        <div class="module module-lms">
+                            <div class="module-icon">📚</div>
+                            <h3>Learning Management</h3>
+                            <p>Course delivery and content management</p>
+                        </div>
+                        <div class="module module-assessment">
+                            <div class="module-icon">✍️</div>
+                            <h3>Assessment & Exams</h3>
+                            <p>Online testing with AI proctoring</p>
+                        </div>
+                        <div class="module module-reporting">
+                            <div class="module-icon">📊</div>
+                            <h3>Reporting & Analytics</h3>
+                            <p>Real-time insights and compliance</p>
+                        </div>
+                        <div class="module module-integrity">
+                            <div class="module-icon">🛡️</div>
+                            <h3>Academic Integrity</h3>
+                            <p>Plagiarism detection and verification</p>
+                        </div>
+                        <div class="module module-mobile">
+                            <div class="module-icon">📱</div>
+                            <h3>Mobile & Offline</h3>
+                            <p>Learn anywhere, anytime capability</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="vision-users">
+                    <h3>One Platform for Every User</h3>
+                    <div class="user-types">
+                        <div class="user-type">
+                            <div class="user-avatar">👨‍🎓</div>
+                            <span>Students</span>
+                        </div>
+                        <div class="user-type">
+                            <div class="user-avatar">👩‍🏫</div>
+                            <span>Tutors</span>
+                        </div>
+                        <div class="user-type">
+                            <div class="user-avatar">💼</div>
+                            <span>Management</span>
+                        </div>
+                        <div class="user-type">
+                            <div class="user-avatar">👥</div>
+                            <span>HR & L&D</span>
+                        </div>
+                        <div class="user-type">
+                            <div class="user-avatar">💰</div>
+                            <span>Finance</span>
+                        </div>
+                        <div class="user-type">
+                            <div class="user-avatar">⚙️</div>
+                            <span>Admins</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proposal Scope Section -->
+        <section id="proposal" class="proposal">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Proposal Scope</h2>
+                    <p class="section-subtitle">Comprehensive features for modern education</p>
+                </div>
+                
+                <div class="features-grid" id="features-grid">
+                    <!-- Features will be loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- MillMath Intelligence Layer Section -->
+        <section id="millmath" class="millmath">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">MillMath Intelligence Layer</h2>
+                    <p class="section-subtitle">AI-powered adaptive learning for mathematical excellence</p>
+                </div>
+                
+                <div class="millmath-ecosystem">
+                    <div class="ecosystem-core">
+                        <div class="core-platform">
+                            <div class="platform-icon">🧠</div>
+                            <h3>MillMath Intelligence Core</h3>
+                            <p>Advanced AI engine powering personalized mathematical learning</p>
+                        </div>
+                        
+                        <div class="ecosystem-layers">
+                            <div class="layer layer-concepts">
+                                <h4>Part A: Concept Learning</h4>
+                                <div class="layer-features">
+                                    <div class="feature">
+                                        <div class="feature-icon">📚</div>
+                                        <span>Interactive Theory</span>
+                                    </div>
+                                    <div class="feature">
+                                        <div class="feature-icon">🎯</div>
+                                        <span>Concept Mapping</span>
+                                    </div>
+                                    <div class="feature">
+                                        <div class="feature-icon">🔍</div>
+                                        <span>Visual Learning</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="layer layer-exercises">
+                                <h4>Part B: Exercises & Solutions</h4>
+                                <div class="layer-features">
+                                    <div class="feature">
+                                        <div class="feature-icon">✏️</div>
+                                        <span>Adaptive Problems</span>
+                                    </div>
+                                    <div class="feature">
+                                        <div class="feature-icon">💡</div>
+                                        <span>Step-by-Step Solutions</span>
+                                    </div>
+                                    <div class="feature">
+                                        <div class="feature-icon">🔄</div>
+                                        <span>Practice Variations</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="layer layer-assessment">
+                                <h4>Part C: Assessment & Feedback</h4>
+                                <div class="layer-features">
+                                    <div class="feature">
+                                        <div class="feature-icon">📊</div>
+                                        <span>Real-time Analytics</span>
+                                    </div>
+                                    <div class="feature">
+                                        <div class="feature-icon">🎯</div>
+                                        <span>Weak Area Detection</span>
+                                    </div>
+                                    <div class="feature">
+                                        <div class="feature-icon">🚀</div>
+                                        <span>Readiness Prediction</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="millmath-benefits">
+                    <h3>Intelligent Learning Features</h3>
+                    <div class="benefits-grid">
+                        <div class="benefit-card animate-on-scroll">
+                            <div class="benefit-icon">🤖</div>
+                            <h4>AI-Powered Tutoring</h4>
+                            <p>24/7 intelligent assistance with personalized feedback and guidance</p>
+                        </div>
+                        <div class="benefit-card animate-on-scroll">
+                            <div class="benefit-icon">📈</div>
+                            <h4>Progressive Difficulty</h4>
+                            <p>Adaptive challenge adjustment based on individual performance</p>
+                        </div>
+                        <div class="benefit-card animate-on-scroll">
+                            <div class="benefit-icon">🎯</div>
+                            <h4>Precision Targeting</h4>
+                            <p>Identifies and addresses specific knowledge gaps automatically</p>
+                        </div>
+                        <div class="benefit-card animate-on-scroll">
+                            <div class="benefit-icon">⚡</div>
+                            <h4>Instant Feedback</h4>
+                            <p>Real-time correction and explanation for immediate learning</p>
+                        </div>
+                        <div class="benefit-card animate-on-scroll">
+                            <div class="benefit-icon">📊</div>
+                            <h4>Learning Analytics</h4>
+                            <p>Comprehensive insights into learning patterns and progress</p>
+                        </div>
+                        <div class="benefit-card animate-on-scroll">
+                            <div class="benefit-icon">🏆</div>
+                            <h4>Mastery Tracking</h4>
+                            <p>Monitors concept mastery and recommends next learning steps</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="millmath-demo">
+                    <h3>Experience MillMath Intelligence</h3>
+                    <div class="demo-interface">
+                        <div class="demo-header">
+                            <div class="demo-tabs">
+                                <button class="tab-btn active" data-tab="concepts">Concepts</button>
+                                <button class="tab-btn" data-tab="exercises">Exercises</button>
+                                <button class="tab-btn" data-tab="assessment">Assessment</button>
+                            </div>
+                        </div>
+                        <div class="demo-content">
+                            <div class="tab-content active" id="concepts">
+                                <div class="concept-viewer">
+                                    <h4>Calculus Fundamentals</h4>
+                                    <div class="concept-visual">
+                                        <div class="visual-element">📈</div>
+                                        <div class="visual-description">
+                                            <p>Understanding derivatives through interactive visualization</p>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 75%"></div>
+                                            </div>
+                                            <span class="progress-text">75% Mastered</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-content" id="exercises">
+                                <div class="exercise-viewer">
+                                    <h4>Adaptive Practice Problem</h4>
+                                    <div class="problem-statement">
+                                        <p>Find the derivative of: f(x) = 3x² + 2x - 5</p>
+                                    </div>
+                                    <div class="solution-steps">
+                                        <div class="step completed">Step 1: Apply power rule</div>
+                                        <div class="step current">Step 2: Simplify expression</div>
+                                        <div class="step pending">Step 3: Final answer</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-content" id="assessment">
+                                <div class="assessment-viewer">
+                                    <h4>Learning Progress Analysis</h4>
+                                    <div class="progress-metrics">
+                                        <div class="metric">
+                                            <div class="metric-label">Concept Mastery</div>
+                                            <div class="metric-value">87%</div>
+                                        </div>
+                                        <div class="metric">
+                                            <div class="metric-label">Problem Solving</div>
+                                            <div class="metric-value">92%</div>
+                                        </div>
+                                        <div class="metric">
+                                            <div class="metric-label">Speed & Accuracy</div>
+                                            <div class="metric-value">78%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- User Journeys Section -->
+        <section id="user-journeys" class="user-journeys">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">User Journeys</h2>
+                    <p class="section-subtitle">Transformative experiences for every user type</p>
+                </div>
+                
+                <div class="journey-tabs">
+                    <div class="tab-navigation">
+                        <button class="journey-tab active" data-user="learner">
+                            <div class="tab-icon">👨‍🎓</div>
+                            <span>Learner</span>
+                        </button>
+                        <button class="journey-tab" data-user="tutor">
+                            <div class="tab-icon">👩‍🏫</div>
+                            <span>Tutor</span>
+                        </button>
+                        <button class="journey-tab" data-user="training-officer">
+                            <div class="tab-icon">💼</div>
+                            <span>Training Officer</span>
+                        </button>
+                        <button class="journey-tab" data-user="hr">
+                            <div class="tab-icon">👥</div>
+                            <span>HR & L&D</span>
+                        </button>
+                        <button class="journey-tab" data-user="finance">
+                            <div class="tab-icon">💰</div>
+                            <span>Finance</span>
+                        </button>
+                        <button class="journey-tab" data-user="admin">
+                            <div class="tab-icon">⚙️</div>
+                            <span>Admin</span>
+                        </button>
+                    </div>
+                    
+                    <div class="journey-content">
+                        <div class="journey-panel active" id="learner-journey">
+                            <div class="journey-header">
+                                <h3>Learner Experience</h3>
+                                <p>Seamless learning journey from enrollment to certification</p>
+                            </div>
+                            <div class="journey-features">
+                                <div class="journey-feature">
+                                    <div class="feature-number">1</div>
+                                    <div class="feature-content">
+                                        <h4>Easy Course Discovery</h4>
+                                        <p>Intuitive search and recommendation engine finds perfect courses</p>
+                                    </div>
+                                </div>
+                                <div class="journey-feature">
+                                    <div class="feature-number">2</div>
+                                    <div class="feature-content">
+                                        <h4>Interactive Learning Materials</h4>
+                                        <p>Rich multimedia content with embedded assessments and feedback</p>
+                                    </div>
+                                </div>
+                                <div class="journey-feature">
+                                    <div class="feature-number">3</div>
+                                    <div class="feature-content">
+                                        <h4>Progress Tracking</h4>
+                                        <p>Real-time analytics show learning progress and areas for improvement</p>
+                                    </div>
+                                </div>
+                                <div class="journey-feature">
+                                    <div class="feature-number">4</div>
+                                    <div class="feature-content">
+                                        <h4>Mobile Learning</h4>
+                                        <p>Learn anywhere with offline sync and mobile-optimized interface</p>
+                                    </div>
+                                </div>
+                                <div class="journey-feature">
+                                    <div class="feature-number">5</div>
+                                    <div class="feature-content">
+                                        <h4>Instant Feedback</h4>
+                                        <p>AI-powered tutoring provides immediate help and guidance</p>
+                                    </div>
+                                </div>
+                                <div class="journey-feature">
+                                    <div class="feature-number">6</div>
+                                    <div class="feature-content">
+                                        <h4>Digital Certification</h4>
+                                        <p>Verifiable credentials with blockchain-based verification</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="journey-panel" id="tutor-journey">
+                            <div class="journey-header">
+                                <h3>Tutor Experience</h3>
+                                <p>Powerful tools for effective teaching and assessment</p>
+                            </div>
+                            <div class="journey-features">
+                                <div class="journey-feature">
+                                    <div class="feature-number">1</div>
+                                    <div class="feature-content">
+                                        <h4>Course Creation</h4>
+                                        <p>Intuitive tools for building engaging courses with rich content</p>
+                                    </div>
+                                </div>
+                                <div class="journey-feature">
+                                    <div class="feature-number">2</div>
+                                    <div class="feature-content">
+                                        <h4>Automated Grading</h4>
+                                        <p>AI assistance reduces grading time while maintaining quality</p>
+                                    </div>
+                                </div>
+                                <div class="journey-feature">
+                                    <div class="feature-number">3</div>
+                                    <div class="feature-content">
+                                        <h4>Student Monitoring</h4>
+                                        <p>Track progress and identify students needing intervention</p>
+                                    </div>
+                                </div>
+                                <div class="journey-feature">
+                                    <div class="feature-number">4</div>
+                                    <div class="feature-content">
+                                        <h4>Communication Tools</h4>
+                                        <p>Built-in messaging and announcement systems</p>
+                                    </div>
+                                </div>
+                                <div class="journey-feature">
+                                    <div class="feature-number">5</div>
+                                    <div class="feature-content">
+                                        <h4>Resource Sharing</h4>
+                                        <p>Easy distribution of materials and collaborative resources</p>
+                                    </div>
+                                </div>
+                                <div class="journey-feature">
+                                    <div class="feature-number">6</div>
+                                    <div class="feature-content">
+                                        <h4>Performance Analytics</h4>
+                                        <p>Comprehensive insights into teaching effectiveness</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="journey-panel" id="training-officer-journey">
+                            <div class="journey-header">
+                                <h3>Training Officer Experience</h3>
+                                <p>Comprehensive oversight and quality assurance</p>
+                            </div>
+                            <div class="journey-features">
+                                <div class="journey-feature">
+                                    <div class="feature-number">1</div>
+                                    <div class="feature-content">
+                                        <h4>Program Management</h4>
+                                        <p>Oversee multiple programs with centralized dashboard</p>
+                                    </div>
+                                </div>
+                                <div class="journey-feature">
+                                    <div class="feature-number">2</div>
+                                    <div class="feature-content">
+                                        <h4>Quality Assurance</h4>
+                                        <p>Automated compliance checks and quality monitoring</p>
+                                    </div>
+                                </div>
+                                <div class="journey-feature">
+                                    <div class="feature-number">3</div>
+                                    <div class="feature-content">
+                                        <h4>Accreditation Support</h4>
+                                        <p>Streamlined accreditation management and reporting</p>
+                                    </div>
+                                </div>
+                                <div class="journey-feature">
+                                    <div class="feature-number">4</div>
+                                    <div class="feature-content">
+                                        <h4>Stakeholder Communication</h4>
+                                        <p>Automated reporting and stakeholder updates</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="journey-panel" id="hr-journey">
+                            <div class="journey-header">
+                                <h3>HR & L&D Experience</h3>
+                                <p>Strategic workforce development and training</p>
+                            </div>
+                            <div class="journey-features">
+                                <div class="journey-feature">
+                                    <div class="feature-number">1</div>
+                                    <div class="feature-content">
+                                        <h4>Skills Gap Analysis</h4>
+                                        <p>Identify training needs through comprehensive assessment</p>
+                                    </div>
+                                </div>
+                                <div class="journey-feature">
+                                    <div class="feature-number">2</div>
+                                    <div class="feature-content">
+                                        <h4>Training Program Management</h4>
+                                        <p>Coordinate and track employee development initiatives</p>
+                                    </div>
+                                </div>
+                                <div class="journey-feature">
+                                    <div class="feature-number">3</div>
+                                    <div class="feature-content">
+                                        <h4>Employee Development Tracking</h4>
+                                        <p>Monitor progress and career development pathways</p>
+                                    </div>
+                                </div>
+                                <div class="journey-feature">
+                                    <div class="feature-number">4</div>
+                                    <div class="feature-content">
+                                        <h4>ROI Measurement</h4>
+                                        <p>Track training effectiveness and business impact</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="journey-panel" id="finance-journey">
+                            <div class="journey-header">
+                                <h3>Finance Experience</h3>
+                                <p>Financial oversight and cost optimization</p>
+                            </div>
+                            <div class="journey-features">
+                                <div class="journey-feature">
+                                    <div class="feature-number">1</div>
+                                    <div class="feature-content">
+                                        <h4>Budget Tracking</h4>
+                                        <p>Monitor training expenses and optimize resource allocation</p>
+                                    </div>
+                                </div>
+                                <div class="journey-feature">
+                                    <div class="feature-number">2</div>
+                                    <div class="feature-content">
+                                        <h4>Cost Analysis</h4>
+                                        <p>Detailed reporting on training costs and savings</p>
+                                    </div>
+                                </div>
+                                <div class="journey-feature">
+                                    <div class="feature-number">3</div>
+                                    <div class="feature-content">
+                                        <h4>Revenue Reporting</h4>
+                                        <p>Track training program revenue and profitability</p>
+                                    </div>
+                                </div>
+                                <div class="journey-feature">
+                                    <div class="feature-number">4</div>
+                                    <div class="feature-content">
+                                        <h4>Financial Forecasting</h4>
+                                        <p>Predict future costs and plan budget requirements</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="journey-panel" id="admin-journey">
+                            <div class="journey-header">
+                                <h3>SAGMA Admin Experience</h3>
+                                <p>Complete system control and governance</p>
+                            </div>
+                            <div class="journey-features">
+                                <div class="journey-feature">
+                                    <div class="feature-number">1</div>
+                                    <div class="feature-content">
+                                        <h4>System Configuration</h4>
+                                        <p>Customize platform settings and organizational preferences</p>
+                                    </div>
+                                </div>
+                                <div class="journey-feature">
+                                    <div class="feature-number">2</div>
+                                    <div class="feature-content">
+                                        <h4>User Management</h4>
+                                        <p>Comprehensive user administration and access control</p>
+                                    </div>
+                                </div>
+                                <div class="journey-feature">
+                                    <div class="feature-number">3</div>
+                                    <div class="feature-content">
+                                        <h4>Security Oversight</h4>
+                                        <p>Monitor security and ensure data protection compliance</p>
+                                    </div>
+                                </div>
+                                <div class="journey-feature">
+                                    <div class="feature-number">4</div>
+                                    <div class="feature-content">
+                                        <h4>Strategic Reporting</h4>
+                                        <p>Executive dashboards and strategic insights</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Demo Screens Section -->
+        <section id="demo-screens" class="demo-screens">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Interactive Demo Screens</h2>
+                    <p class="section-subtitle">Experience the platform through realistic interface previews</p>
+                </div>
+                
+                <div class="demo-showcase">
+                    <div class="demo-tabs">
+                        <button class="demo-tab active" data-demo="learner">Learner Dashboard</button>
+                        <button class="demo-tab" data-demo="tutor">Tutor Interface</button>
+                        <button class="demo-tab" data-demo="admin">Admin Dashboard</button>
+                        <button class="demo-tab" data-demo="exam">Exam Workspace</button>
+                        <button class="demo-tab" data-demo="integrity">Integrity Monitor</button>
+                        <button class="demo-tab" data-demo="reporting">Reporting Engine</button>
+                    </div>
+                    
+                    <div class="demo-panels">
+                        <div class="demo-panel active" id="learner-demo">
+                            <div class="demo-screen">
+                                <div class="screen-header">
+                                    <div class="screen-title">Learner Dashboard</div>
+                                    <div class="screen-user">Sarah Johnson</div>
+                                </div>
+                                <div class="screen-content">
+                                    <div class="dashboard-grid">
+                                        <div class="dashboard-card">
+                                            <h4>Current Courses</h4>
+                                            <div class="course-list">
+                                                <div class="course-item">
+                                                    <span>Business Management</span>
+                                                    <span class="progress">78%</span>
+                                                </div>
+                                                <div class="course-item">
+                                                    <span>Financial Analysis</span>
+                                                    <span class="progress">45%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="dashboard-card">
+                                            <h4>Upcoming Assignments</h4>
+                                            <div class="assignment-list">
+                                                <div class="assignment-item">
+                                                    <span>Marketing Strategy</span>
+                                                    <span class="due-date">Apr 15</span>
+                                                </div>
+                                                <div class="assignment-item">
+                                                    <span>Financial Planning</span>
+                                                    <span class="due-date">Apr 18</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="dashboard-card">
+                                            <h4>Recent Grades</h4>
+                                            <div class="grade-list">
+                                                <div class="grade-item">
+                                                    <span>Business Plan</span>
+                                                    <span class="grade">85%</span>
+                                                </div>
+                                                <div class="grade-item">
+                                                    <span>Market Research</span>
+                                                    <span class="grade">92%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="demo-panel" id="tutor-demo">
+                            <div class="demo-screen">
+                                <div class="screen-header">
+                                    <div class="screen-title">Tutor Marking Interface</div>
+                                    <div class="screen-user">Dr. Michael Chen</div>
+                                </div>
+                                <div class="screen-content">
+                                    <div class="marking-workspace">
+                                        <div class="submission-info">
+                                            <h4>Assignment: Business Strategy Analysis</h4>
+                                            <p>Student: James Wilson | Submitted: Apr 10, 2024</p>
+                                        </div>
+                                        <div class="marking-tools">
+                                            <div class="rubric-section">
+                                                <h5>Grading Rubric</h5>
+                                                <div class="rubric-item">
+                                                    <span>Content Quality</span>
+                                                    <input type="range" min="0" max="100" value="85">
+                                                    <span>85%</span>
+                                                </div>
+                                                <div class="rubric-item">
+                                                    <span>Analysis Depth</span>
+                                                    <input type="range" min="0" max="100" value="78">
+                                                    <span>78%</span>
+                                                </div>
+                                            </div>
+                                            <div class="feedback-section">
+                                                <h5>Feedback</h5>
+                                                <textarea placeholder="Provide detailed feedback..."></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="demo-panel" id="admin-demo">
+                            <div class="demo-screen">
+                                <div class="screen-header">
+                                    <div class="screen-title">Admin Dashboard</div>
+                                    <div class="screen-user">System Administrator</div>
+                                </div>
+                                <div class="screen-content">
+                                    <div class="admin-overview">
+                                        <div class="metrics-grid">
+                                            <div class="metric-card">
+                                                <div class="metric-value">2,547</div>
+                                                <div class="metric-label">Total Students</div>
+                                            </div>
+                                            <div class="metric-card">
+                                                <div class="metric-value">156</div>
+                                                <div class="metric-label">Active Courses</div>
+                                            </div>
+                                            <div class="metric-card">
+                                                <div class="metric-value">94.2%</div>
+                                                <div class="metric-label">Completion Rate</div>
+                                            </div>
+                                            <div class="metric-card">
+                                                <div class="metric-value">99.8%</div>
+                                                <div class="metric-label">System Uptime</div>
+                                            </div>
+                                        </div>
+                                        <div class="activity-feed">
+                                            <h4>Recent Activity</h4>
+                                            <div class="activity-item">
+                                                <span>245 new enrollments this week</span>
+                                                <span class="time">2 hours ago</span>
+                                            </div>
+                                            <div class="activity-item">
+                                                <span>18 courses completed</span>
+                                                <span class="time">5 hours ago</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="demo-panel" id="exam-demo">
+                            <div class="demo-screen">
+                                <div class="screen-header">
+                                    <div class="screen-title">Exam Workspace</div>
+                                    <div class="screen-user">Exam Proctor</div>
+                                </div>
+                                <div class="screen-content">
+                                    <div class="exam-monitor">
+                                        <div class="exam-info">
+                                            <h4>Final Examination: Business Management</h4>
+                                            <p>Duration: 2 hours | Active Students: 45</p>
+                                        </div>
+                                        <div class="proctoring-grid">
+                                            <div class="student-monitor">
+                                                <div class="student-avatar">👤</div>
+                                                <div class="student-name">Student #001</div>
+                                                <div class="status-indicator active">Active</div>
+                                            </div>
+                                            <div class="student-monitor">
+                                                <div class="student-avatar">👤</div>
+                                                <div class="student-name">Student #002</div>
+                                                <div class="status-indicator warning">Flagged</div>
+                                            </div>
+                                            <div class="student-monitor">
+                                                <div class="student-avatar">👤</div>
+                                                <div class="student-name">Student #003</div>
+                                                <div class="status-indicator active">Active</div>
+                                            </div>
+                                        </div>
+                                        <div class="alert-panel">
+                                            <h5>Security Alerts</h5>
+                                            <div class="alert-item warning">
+                                                <span>Student #002 - Suspicious movement detected</span>
+                                                <span class="time">Just now</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="demo-panel" id="integrity-demo">
+                            <div class="demo-screen">
+                                <div class="screen-header">
+                                    <div class="screen-title">Academic Integrity Dashboard</div>
+                                    <div class="screen-user">Integrity Officer</div>
+                                </div>
+                                <div class="screen-content">
+                                    <div class="integrity-overview">
+                                        <div class="integrity-stats">
+                                            <div class="stat-item">
+                                                <div class="stat-value">98.5%</div>
+                                                <div class="stat-label">Originality Rate</div>
+                                            </div>
+                                            <div class="stat-item">
+                                                <div class="stat-value">12</div>
+                                                <div class="stat-label">Cases Under Review</div>
+                                            </div>
+                                            <div class="stat-item">
+                                                <div class="stat-value">3</div>
+                                                <div class="stat-label">Confirmed Violations</div>
+                                            </div>
+                                        </div>
+                                        <div class="plagiarism-reports">
+                                            <h5>Recent Plagiarism Reports</h5>
+                                            <div class="report-item">
+                                                <span>Assignment: Marketing Strategy</span>
+                                                <span class="similarity">15% similarity</span>
+                                            </div>
+                                            <div class="report-item warning">
+                                                <span>Assignment: Financial Analysis</span>
+                                                <span class="similarity">78% similarity</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="demo-panel" id="reporting-demo">
+                            <div class="demo-screen">
+                                <div class="screen-header">
+                                    <div class="screen-title">Reporting Engine</div>
+                                    <div class="screen-user">Data Analyst</div>
+                                </div>
+                                <div class="screen-content">
+                                    <div class="reporting-interface">
+                                        <div class="report-controls">
+                                            <select class="report-type">
+                                                <option>Performance Report</option>
+                                                <option>Completion Report</option>
+                                                <option>Financial Report</option>
+                                            </select>
+                                            <input type="date" class="date-from">
+                                            <input type="date" class="date-to">
+                                            <button class="generate-btn">Generate Report</button>
+                                        </div>
+                                        <div class="report-preview">
+                                            <div class="chart-container">
+                                                <div class="chart-bar" style="height: 70%"></div>
+                                                <div class="chart-bar" style="height: 85%"></div>
+                                                <div class="chart-bar" style="height: 60%"></div>
+                                                <div class="chart-bar" style="height: 90%"></div>
+                                                <div class="chart-bar" style="height: 75%"></div>
+                                            </div>
+                                            <div class="report-summary">
+                                                <p>Total enrollments: 2,547 | Completion rate: 94.2% | Average grade: 81.5%</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture Section -->
+        <section id="architecture" class="architecture">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Cloud-Native Architecture</h2>
+                    <p class="section-subtitle">Scalable, secure infrastructure built on Cloudflare</p>
+                </div>
+                
+                <div class="architecture-diagram">
+                    <div class="arch-layer experience-layer">
+                        <h3>Experience Layer</h3>
+                        <div class="layer-components">
+                            <div class="component">Web Application</div>
+                            <div class="component">Mobile Apps</div>
+                            <div class="component">API Gateway</div>
+                        </div>
+                    </div>
+                    
+                    <div class="arch-layer platform-layer">
+                        <h3>eduSYMS Core Platform</h3>
+                        <div class="layer-components">
+                            <div class="component">Learning Management</div>
+                            <div class="component">Assessment Engine</div>
+                            <div class="component">User Management</div>
+                            <div class="component">Content Delivery</div>
+                        </div>
+                    </div>
+                    
+                    <div class="arch-layer intelligence-layer">
+                        <h3>MillMath Intelligence Layer</h3>
+                        <div class="layer-components">
+                            <div class="component">AI Engine</div>
+                            <div class="component">Adaptive Learning</div>
+                            <div class="component">Analytics</div>
+                            <div class="component">Personalization</div>
+                        </div>
+                    </div>
+                    
+                    <div class="arch-layer services-layer">
+                        <h3>Services Layer</h3>
+                        <div class="layer-components">
+                            <div class="component">Reporting</div>
+                            <div class="component">Integrity</div>
+                            <div class="component">Compliance</div>
+                            <div class="component">Notifications</div>
+                        </div>
+                    </div>
+                    
+                    <div class="arch-layer data-layer">
+                        <h3>Data Layer</h3>
+                        <div class="layer-components">
+                            <div class="component">Cloudflare D1</div>
+                            <div class="component">Cloudflare R2</div>
+                            <div class="component">Cache Storage</div>
+                            <div class="component">Backup Systems</div>
+                        </div>
+                    </div>
+                    
+                    <div class="arch-layer infrastructure-layer">
+                        <h3>Cloudflare Edge Infrastructure</h3>
+                        <div class="layer-components">
+                            <div class="component">Cloudflare Pages</div>
+                            <div class="component">Cloudflare Workers</div>
+                            <div class="component">Cloudflare CDN</div>
+                            <div class="component">DDoS Protection</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="architecture-benefits">
+                    <h3>Architecture Benefits</h3>
+                    <div class="benefits-grid">
+                        <div class="benefit-item">
+                            <div class="benefit-icon">🌍</div>
+                            <h4>Global Edge Network</h4>
+                            <p>Lightning-fast performance across 200+ cities worldwide</p>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">🔒</div>
+                            <h4>Enterprise Security</h4>
+                            <p>Built-in DDoS protection and SSL/TLS encryption</p>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">⚡</div>
+                            <h4>Auto-Scaling</h4>
+                            <p>Instantly scales to handle any user load automatically</p>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">🔄</div>
+                            <h4>99.9% Uptime</h4>
+                            <p>Guaranteed availability with automatic failover</p>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">🌱</div>
+                            <h4>Carbon Neutral</h4>
+                            <p>100% renewable energy powered infrastructure</p>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">💰</div>
+                            <h4>Cost Effective</h4>
+                            <p>Pay-as-you-go pricing with no upfront costs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section id="timeline" class="timeline">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Delivery Timeline</h2>
+                    <p class="section-subtitle">Phased rollout for smooth transition</p>
+                </div>
+                
+                <div class="timeline-container" id="timeline-container">
+                    <!-- Timeline phases will be loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Investment / Pricing Section -->
+        <section id="expedited" class="expedited">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Investment & Payment Structure</h2>
+                    <p class="section-subtitle">Smart Launch at R445,000 with flexible staggered payments</p>
+                </div>
+
+                <div class="phase-costs" id="phase-costs">
+                    <div class="costs-grid tier-grid" id="costs-grid">
+                        <!-- Tier cards rendered by JS -->
+                    </div>
+                    <div class="costs-total" id="costs-total"></div>
+                </div>
+
+                <div class="retainer-card">
+                    <div class="retainer-header">
+                        <h3>Post Go-Live Monthly Retainer</h3>
+                        <div class="retainer-price">R13,650<span>/month</span></div>
+                    </div>
+                    <div class="retainer-features">
+                        <div class="retainer-feature"><span class="check">✓</span> Bug fixes &amp; patches</div>
+                        <div class="retainer-feature"><span class="check">✓</span> Security updates</div>
+                        <div class="retainer-feature"><span class="check">✓</span> Performance monitoring</div>
+                        <div class="retainer-feature"><span class="check">✓</span> 99.9% uptime SLA</div>
+                        <div class="retainer-feature"><span class="check">✓</span> Priority support</div>
+                        <div class="retainer-feature"><span class="check">✓</span> Monthly health reports</div>
+                        <div class="retainer-feature"><span class="check">✓</span> Minor feature enhancements</div>
+                        <div class="retainer-feature"><span class="check">✓</span> Backup &amp; disaster recovery</div>
+                    </div>
+                </div>
+
+                <div class="payment-terms-card">
+                    <div class="payment-terms-header">
+                        <h3>Payment Terms</h3>
+                        <div class="payment-terms-subtitle">Flexible staggered payment structure</div>
+                    </div>
+                    <div class="payment-schedule">
+                        <div class="payment-item">
+                            <div class="payment-phase">Phase 1-2</div>
+                            <div class="payment-amount">R111,250</div>
+                            <div class="payment-timing">Due on project kickoff</div>
+                        </div>
+                        <div class="payment-item">
+                            <div class="payment-phase">Phase 3-4</div>
+                            <div class="payment-amount">R111,250</div>
+                            <div class="payment-timing">Due at week 4</div>
+                        </div>
+                        <div class="payment-item">
+                            <div class="payment-phase">Phase 5-6</div>
+                            <div class="payment-amount">R111,250</div>
+                            <div class="payment-timing">Due at week 8</div>
+                        </div>
+                        <div class="payment-item">
+                            <div class="payment-phase">Final Delivery</div>
+                            <div class="payment-amount">R111,250</div>
+                            <div class="payment-timing">Due at go-live</div>
+                        </div>
+                    </div>
+                    <div class="payment-total">
+                        <div class="payment-total-label">Total Project Investment</div>
+                        <div class="payment-total-amount">R445,000</div>
+                    </div>
+                </div>
+
+                <div class="expedited-summary">
+                    <div class="expedited-highlight">
+                        <div class="highlight-icon">⚡</div>
+                        <div class="highlight-text">
+                            <h3>8–10 Week Delivery</h3>
+                            <p>All 6 phases kick off at the same time with dedicated dev teams per workstream. Full platform live in under 3 months.</p>
+                        </div>
+                    </div>
+                    <div class="expedited-highlight">
+                        <div class="highlight-icon">💰</div>
+                        <div class="highlight-text">
+                            <h3>R13,650/month Retainer</h3>
+                            <p>After go-live, ongoing support, maintenance, updates, and SLA-backed uptime — all covered under a single monthly retainer.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kanban-board" id="kanban-board">
+                    <h3 class="kanban-title">Expedited Project Kanban</h3>
+                    <p class="kanban-subtitle">All phases running in parallel with dedicated development resources</p>
+                    <div class="kanban-timeline-header">
+                        <div class="kanban-week">Wk 1-2</div>
+                        <div class="kanban-week">Wk 3-4</div>
+                        <div class="kanban-week">Wk 5-6</div>
+                        <div class="kanban-week">Wk 7-8</div>
+                        <div class="kanban-week">Wk 9-10</div>
+                    </div>
+                    <div class="kanban-lanes" id="kanban-lanes">
+                        <!-- Kanban lanes rendered by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Value & Impact Section -->
+        <section id="value" class="value">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Value & Impact</h2>
+                    <p class="section-subtitle">Transformative benefits for SAGMA</p>
+                </div>
+                
+                <div class="value-metrics">
+                    <div class="metric-card">
+                        <div class="metric-icon">🎯</div>
+                        <div class="metric-value">1 Platform</div>
+                        <div class="metric-label">Unified System</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">⏱️</div>
+                        <div class="metric-value">-75%</div>
+                        <div class="metric-label">Admin Time Saved</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">😊</div>
+                        <div class="metric-value">+94%</div>
+                        <div class="metric-label">Student Satisfaction</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">📈</div>
+                        <div class="metric-value">+60%</div>
+                        <div class="metric-label">Completion Rates</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">🔒</div>
+                        <div class="metric-value">100%</div>
+                        <div class="metric-label">Compliance Coverage</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">🚀</div>
+                        <div class="metric-value">Future</div>
+                        <div class="metric-label">Ready Innovation</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section (Hidden) -->
+        <!--
+        <section id="pricing" class="pricing">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Commercial Model</h2>
+                    <p class="section-subtitle">Flexible pricing for your needs</p>
+                </div>
+                <div class="pricing-cards" id="pricing-cards"></div>
+            </div>
+        </section>
+        -->
+
+        <!-- Final CTA Section -->
+        <section id="final-cta" class="final-cta">
+            <div class="container">
+                <div class="cta-content">
+                    <h2 class="cta-title">Ready to Build SAGMA's Digital Academic Future?</h2>
+                    <p class="cta-subtitle">Let's transform education together with a unified, intelligent platform</p>
+                    
+                    <div class="cta-actions">
+                        <button class="btn-primary btn-large" onclick="openApprovalModal()">
+                            Approve Proposal
+                            <span class="btn-arrow">→</span>
+                        </button>
+                        <button class="btn-secondary btn-large" onclick="openWorkshopModal()">
+                            Schedule Joint Workshop
+                            <span class="btn-arrow">→</span>
+                        </button>
+                        <button class="btn-outline btn-large" onclick="openPlanningModal()">
+                            Start Migration Planning
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+
+                    <div class="cta-pdf">
+                        <button class="btn-pdf" onclick="downloadProposalPDF()">
+                            <span class="pdf-icon">📄</span>
+                            Download Printable PDF
+                        </button>
+                        <button class="btn-pdf" onclick="openContractModal()" style="margin-left: 10px;">
+                            <span class="pdf-icon">📝</span>
+                            View & Sign Contract
+                        </button>
+                    </div>
+                    
+                    <div class="cta-contact">
+                        <p>Questions? Contact our team</p>
+                        <div class="contact-info">
+                            <span>📧 founder@edusyms.com</span>
+                            <span>📞 012 881 7331</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <!-- Green CTA Banner -->
+        <div class="footer-top">
+            <div class="container">
+                <h3>Let's Build the Future of Learning Together</h3>
+                <p>Ready to unify SAGMA's digital academic ecosystem?</p>
+                <div class="footer-top-actions">
+                    <button class="footer-btn footer-btn-white" onclick="openApprovalModal()">
+                        Approve Proposal <span>→</span>
+                    </button>
+                    <button class="footer-btn footer-btn-ghost" onclick="openBookingModal()">
+                        Book a Strategy Call <span>→</span>
+                    </button>
+                    <button class="footer-btn footer-btn-ghost" onclick="openContractModal()">
+                        📝 Sign Contract <span>→</span>
+                    </button>
+                    <button class="footer-btn footer-btn-ghost" onclick="downloadProposalPDF()">
+                        📄 Download PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Footer -->
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <!-- Brand Column -->
+                    <div class="footer-brand-col">
+                        <div class="brand-logo">
+                            <span class="brand-edusyms">edu</span><span class="brand-syms">SYMS</span>
+                        </div>
+                        <p class="footer-tagline">Transforming education through intelligent technology — one platform for learning, assessment, compliance, and growth.</p>
+                        <ul class="footer-contact-list">
+                            <li><span class="fc-icon">📧</span> founder@edusyms.com</li>
+                            <li><span class="fc-icon">📞</span> 012 881 7331</li>
+                            <li><span class="fc-icon">📍</span> 1 Amarand Ave, Menlyn, Pretoria, 0010</li>
+                        </ul>
+                    </div>
+
+                    <!-- Proposal Column -->
+                    <div class="footer-col">
+                        <h4>Proposal</h4>
+                        <a href="#overview"><span class="fa-icon">→</span> Overview</a>
+                        <a href="#proposal"><span class="fa-icon">→</span> Features</a>
+                        <a href="#timeline"><span class="fa-icon">→</span> Timeline</a>
+                        <a href="#expedited"><span class="fa-icon">→</span> Investment</a>
+                        <a href="#value"><span class="fa-icon">→</span> Value &amp; Impact</a>
+                    </div>
+
+                    <!-- Platform Column -->
+                    <div class="footer-col">
+                        <h4>Platform</h4>
+                        <a href="#millmath"><span class="fa-icon">→</span> MillMath</a>
+                        <a href="#demo-screens"><span class="fa-icon">→</span> Demo Screens</a>
+                        <a href="#architecture"><span class="fa-icon">→</span> Architecture</a>
+                        <a href="#user-journeys"><span class="fa-icon">→</span> User Journeys</a>
+                    </div>
+
+                    <!-- Quick Actions Column -->
+                    <div class="footer-col">
+                        <h4>Quick Actions</h4>
+                        <a href="javascript:void(0)" onclick="openApprovalModal()"><span class="fa-icon">→</span> Approve Proposal</a>
+                        <a href="javascript:void(0)" onclick="openBookingModal()"><span class="fa-icon">→</span> Book Session</a>
+                        <a href="javascript:void(0)" onclick="openWorkshopModal()"><span class="fa-icon">→</span> Joint Workshop</a>
+                        <a href="javascript:void(0)" onclick="downloadProposalPDF()"><span class="fa-icon">→</span> Download PDF</a>
+                    </div>
+                </div>
+
+                <div class="footer-divider"></div>
+
+                <div class="footer-bottom">
+                    <p>&copy; 2025 eduSYMS (Pty) Ltd. All rights reserved. | Proposal for SAGMA</p>
+                    <div class="footer-badges">
+                        <span class="footer-badge"><span class="badge-dot"></span> POPIA Compliant</span>
+                        <span class="footer-badge"><span class="badge-dot"></span> QCTO Aligned</span>
+                        <span class="footer-badge"><span class="badge-dot"></span> 99.9% Uptime SLA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-content" id="modal-content">
+            <!-- Modal content will be loaded dynamically -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/src/otp-gate.js?v=1.3.0"></script>
+    <script src="/src/main.js?v=1.3.0"></script>
+</body>
+</html>

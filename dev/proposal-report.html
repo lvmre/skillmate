@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EduSYMS Expansion Proposal for SAGMA</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { font-family: 'Poppins', sans-serif; background: #fff; color: #333; font-size: 12px; line-height: 1.55; }
+
+  /* ---- A4 Page System ---- */
+  .page {
+    width: 210mm; min-height: 297mm; max-height: 297mm;
+    padding: 22mm 20mm 28mm 20mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    background: #fff;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* Footer on every page */
+  .page-footer {
+    position: absolute; bottom: 10mm; left: 20mm; right: 20mm;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 8px; color: #999; border-top: 1px solid #e0e0e0; padding-top: 4px;
+  }
+  .page-footer span { color: #999; }
+
+  /* ---- Cover Page ---- */
+  .cover { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .cover-logo { font-size: 42px; font-weight: 800; margin-bottom: 6px; }
+  .cover-logo .edu { color: #4a8313; }
+  .cover-logo .syms { color: #1a1a2e; }
+  .cover-x { font-size: 20px; color: #999; margin: 8px 0; }
+  .cover-sagma { font-size: 28px; font-weight: 700; color: #1a1a2e; letter-spacing: 3px; }
+  .cover-divider { width: 80px; height: 3px; background: #90c23b; margin: 24px auto; border-radius: 2px; }
+  .cover-title { font-size: 20px; font-weight: 600; color: #333; margin-bottom: 6px; }
+  .cover-sub { font-size: 13px; color: #666; margin-bottom: 30px; }
+  .cover-meta { font-size: 11px; color: #888; line-height: 1.8; }
+  .cover-meta strong { color: #555; }
+  .cover-badge { display: inline-block; background: #f0f7e4; color: #4a8313; font-weight: 600; font-size: 10px; padding: 4px 14px; border-radius: 20px; margin-top: 20px; border: 1px solid #c5e08a; }
+
+  /* ---- Section Headers ---- */
+  .section-num { font-size: 10px; font-weight: 700; color: #4a8313; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 4px; }
+  .section-title { font-size: 18px; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
+  .section-subtitle { font-size: 11px; color: #777; margin-bottom: 14px; }
+  .section-divider { width: 50px; height: 2px; background: #90c23b; margin-bottom: 16px; border-radius: 1px; }
+
+  /* ---- Text ---- */
+  h3 { font-size: 13px; font-weight: 700; color: #1a1a2e; margin: 12px 0 6px; }
+  h4 { font-size: 12px; font-weight: 600; color: #444; margin: 8px 0 4px; }
+  p { margin-bottom: 7px; color: #444; font-size: 11.5px; }
+  .lead { font-size: 12.5px; color: #333; line-height: 1.6; }
+  .goal { background: #f0f7e4; border-left: 3px solid #4a8313; padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 12px 0; font-weight: 600; color: #333; font-size: 12px; }
+  .note { font-size: 10px; color: #4a8313; font-weight: 600; margin-top: 8px; }
+
+  /* ---- Lists ---- */
+  ul { padding-left: 18px; margin-bottom: 8px; }
+  ul li { margin-bottom: 3px; color: #444; font-size: 11.5px; }
+  ul li::marker { color: #90c23b; }
+  .check-list { list-style: none; padding-left: 0; }
+  .check-list li { padding-left: 20px; position: relative; margin-bottom: 4px; }
+  .check-list li::before { content: '✔'; position: absolute; left: 0; color: #4a8313; font-weight: 700; font-size: 11px; }
+
+  /* ---- Cards Grid ---- */
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .card { background: #fafafa; border: 1px solid #e8e8e8; border-radius: 8px; padding: 12px; }
+  .card-icon { font-size: 20px; margin-bottom: 4px; }
+  .card h4 { font-size: 12px; font-weight: 700; color: #1a1a2e; margin: 0 0 4px; }
+  .card p { font-size: 10.5px; color: #666; margin: 0; }
+  .card ul { margin-top: 4px; margin-bottom: 0; }
+  .card ul li { font-size: 10.5px; color: #555; margin-bottom: 2px; }
+
+  .cards-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  /* Pain points two-column */
+  .comparison { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: start; margin-bottom: 14px; }
+  .comp-col { background: #fafafa; border: 1px solid #e8e8e8; border-radius: 8px; padding: 14px; }
+  .comp-col h4 { margin-top: 0; }
+  .comp-vs { display: flex; align-items: center; justify-content: center; font-weight: 800; color: #ccc; font-size: 18px; padding-top: 30px; }
+  .comp-future { background: #f0f7e4; border-color: #c5e08a; }
+
+  /* ---- Table ---- */
+  table { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-bottom: 10px; }
+  th { background: #f0f7e4; color: #333; font-weight: 600; text-align: left; padding: 7px 10px; border: 1px solid #ddd; }
+  td { padding: 6px 10px; border: 1px solid #eee; color: #444; }
+  tr:nth-child(even) td { background: #fafafa; }
+
+  /* ---- Phase Timeline ---- */
+  .phases { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .phase { display: flex; align-items: flex-start; gap: 12px; }
+  .phase-num { width: 28px; height: 28px; border-radius: 50%; background: #4a8313; color: #fff; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .phase-body h4 { margin: 0 0 2px; font-size: 12px; color: #1a1a2e; }
+  .phase-body p { font-size: 10.5px; color: #666; margin: 0; }
+
+  /* ---- Benefits ---- */
+  .benefits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .benefit-item { display: flex; align-items: flex-start; gap: 8px; background: #f0f7e4; border-radius: 8px; padding: 10px; }
+  .benefit-check { color: #4a8313; font-weight: 700; font-size: 16px; flex-shrink: 0; margin-top: -1px; }
+  .benefit-item p { font-size: 11px; color: #333; margin: 0; }
+
+  /* ---- Costs ---- */
+  .cost-card { background: #fafafa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 14px; margin-bottom: 8px; }
+  .cost-card h4 { color: #1a1a2e; margin: 0 0 2px; }
+  .cost-amount { color: #4a8313; font-size: 18px; font-weight: 700; }
+  .cost-detail { font-size: 10px; color: #888; }
+  .cost-total { background: #f0f7e4; border: 2px solid #4a8313; border-radius: 8px; padding: 14px; text-align: center; margin-top: 10px; }
+  .cost-total .cost-amount { font-size: 22px; }
+
+  /* ---- CTA / Contact ---- */
+  .cta-box { background: #f0f7e4; border: 1px solid #c5e08a; border-radius: 10px; padding: 20px; text-align: center; margin-top: 16px; }
+  .cta-box h3 { color: #1a1a2e; font-size: 16px; margin-bottom: 6px; }
+  .cta-box p { color: #555; font-size: 11px; }
+  .contact-line { font-size: 11px; color: #444; margin: 3px 0; }
+
+  /* ---- Pricing Tiers ---- */
+  .tier-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .tier { background: #fafafa; border: 1px solid #e0e0e0; border-radius: 10px; padding: 12px; position: relative; }
+  .tier-featured { border: 2px solid #4a8313; background: #fcfff7; }
+  .tier-badge { position: absolute; top: -8px; right: 12px; background: #4a8313; color: #fff; font-size: 7px; font-weight: 700; padding: 2px 8px; border-radius: 10px; letter-spacing: 1px; }
+  .tier-icon { font-size: 18px; margin-bottom: 4px; }
+  .tier-name { font-size: 13px; font-weight: 700; color: #1a1a2e; margin-bottom: 1px; }
+  .tier-tagline { font-size: 9px; color: #888; margin-bottom: 6px; }
+  .tier-timeline { font-size: 11px; font-weight: 600; color: #4a8313; margin-bottom: 2px; }
+  .tier-approach { font-size: 9px; color: #666; margin-bottom: 8px; }
+  .tier-phases { margin-bottom: 8px; }
+  .tier-phase-row { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; border-bottom: 1px solid #f0f0f0; font-size: 9px; }
+  .tier-phase-name { color: #333; font-weight: 500; }
+  .tier-phase-cost { color: #4a8313; font-weight: 700; }
+  .tier-phase-team { color: #999; font-size: 8px; }
+  .tier-total { background: #f0f7e4; border-radius: 6px; padding: 8px; text-align: center; margin-top: 6px; }
+  .tier-total-label { font-size: 8px; color: #666; text-transform: uppercase; letter-spacing: 1px; }
+  .tier-total-amount { font-size: 16px; font-weight: 800; color: #4a8313; }
+  .tier-perks { margin-top: 6px; }
+  .tier-perks li { font-size: 8.5px; color: #555; margin-bottom: 1px; }
+  .tier-perks li::marker { color: #90c23b; }
+
+  /* ---- Kanban ---- */
+  .kanban { background: #fafafa; border: 1px solid #e0e0e0; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+  .kanban-header { text-align: center; margin-bottom: 10px; }
+  .kanban-header h4 { margin: 0 0 2px; font-size: 13px; color: #1a1a2e; }
+  .kanban-header p { font-size: 9px; color: #888; margin: 0; }
+  .kanban-weeks { display: flex; gap: 2px; margin-bottom: 6px; padding-left: 120px; }
+  .kanban-wk { flex: 1; text-align: center; font-size: 7px; color: #999; font-weight: 600; }
+  .kanban-row { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+  .kanban-label { width: 114px; flex-shrink: 0; }
+  .kanban-label strong { font-size: 9px; color: #333; display: block; }
+  .kanban-label span { font-size: 7.5px; color: #999; }
+  .kanban-track { display: flex; gap: 2px; flex: 1; }
+  .kanban-cell { flex: 1; height: 18px; border-radius: 3px; background: #f0f0f0; }
+  .kanban-cell.active { color: #fff; font-size: 7px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+
+  /* ---- Platform / Subscription ---- */
+  .sub-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .sub-card { background: #fafafa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px; }
+  .sub-card.sub-featured { border: 2px solid #4a8313; background: #fcfff7; }
+  .sub-name { font-size: 12px; font-weight: 700; color: #1a1a2e; margin-bottom: 2px; }
+  .sub-price { font-size: 16px; font-weight: 800; color: #4a8313; }
+  .sub-period { font-size: 9px; color: #888; }
+  .sub-features { margin-top: 6px; padding-left: 12px; }
+  .sub-features li { font-size: 8.5px; color: #555; margin-bottom: 1px; }
+  .sub-features li::marker { color: #90c23b; }
+
+  .addon-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .addon-card { background: #fafafa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px; }
+  .addon-name { font-size: 11px; font-weight: 600; color: #1a1a2e; margin-bottom: 2px; }
+  .addon-price { font-size: 13px; font-weight: 700; color: #4a8313; }
+
+  .retainer-box { background: #f0f7e4; border: 2px solid #90c23b; border-radius: 10px; padding: 14px; text-align: center; margin-top: 10px; }
+  .retainer-box h4 { font-size: 14px; color: #1a1a2e; margin: 0 0 4px; }
+  .retainer-price { font-size: 22px; font-weight: 800; color: #4a8313; }
+  .retainer-period { font-size: 10px; color: #888; }
+  .retainer-features { display: flex; justify-content: center; gap: 16px; margin-top: 8px; flex-wrap: wrap; }
+  .retainer-feat { font-size: 9px; color: #555; }
+  .retainer-feat::before { content: '✔ '; color: #4a8313; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: COVER ==================== -->
+<div class="page cover">
+  <div>
+    <div class="cover-logo"><span class="edu">edu</span><span class="syms">SYMS</span></div>
+    <div class="cover-x">×</div>
+    <div class="cover-sagma">SAGMA</div>
+    <div class="cover-divider"></div>
+    <div class="cover-title">Expansion Proposal</div>
+    <div class="cover-sub">Migration, LMS Integration & Advanced Feature Implementation</div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <strong>Prepared for:</strong> Southern African Grain Milling Academy (SAGMA)<br>
+      <strong>Prepared by:</strong> Lovemore Chanengeta — Founder & CTO, EduSYMS<br>
+      <strong>Date:</strong> March 2026
+    </div>
+    <div class="cover-badge">CONFIDENTIAL</div>
+  </div>
+  <div class="page-footer"><span>EduSYMS (Pty) Ltd</span><span>Page 1</span></div>
+</div>
+
+<!-- ==================== PAGE 2: EXECUTIVE SUMMARY ==================== -->
+<div class="page">
+  <div class="section-num">Section 1</div>
+  <div class="section-title">Executive Summary</div>
+  <div class="section-divider"></div>
+
+  <p class="lead">This proposal outlines the expansion of <strong>EduSYMS into a fully integrated Learning Management System (LMS) + Student Information System (SIS)</strong> to replace Moodle and unify all SAGMA academic, administrative, and reporting operations into a single platform.</p>
+
+  <p>Currently, SAGMA operates across <strong>two disconnected systems (Moodle + EduSYMS)</strong>, resulting in:</p>
+  <ul>
+    <li>Data duplication across platforms</li>
+    <li>Manual recapturing of information</li>
+    <li>Limited reporting visibility</li>
+    <li>Fragmented student experience</li>
+  </ul>
+
+  <p style="margin-top:10px;">This proposal delivers:</p>
+  <ul class="check-list">
+    <li>One unified platform</li>
+    <li>Full LMS capability (matching and exceeding Moodle)</li>
+    <li>Advanced reporting and compliance (QCTO-aligned)</li>
+    <li>Automation and intelligence-driven workflows</li>
+    <li>Scalable, future-proof architecture</li>
+  </ul>
+
+  <div class="goal">"One seamless system where everything happens."</div>
+
+  <div class="section-num" style="margin-top:24px;">Section 2</div>
+  <div class="section-title">Strategic Vision</div>
+  <div class="section-divider"></div>
+
+  <p class="lead">EduSYMS will evolve into a <strong>Next-Generation Academic Operating System</strong> that includes:</p>
+
+  <h3>Core Capabilities</h3>
+  <ul>
+    <li>Learning delivery (content, SCORM, structured pathways)</li>
+    <li>Assessments, submissions, and marking</li>
+    <li>Online examinations with AI proctoring</li>
+    <li>Student lifecycle management</li>
+    <li>Financial and compliance tracking</li>
+    <li>Advanced reporting engine</li>
+    <li>AI-powered insights and chatbot</li>
+  </ul>
+
+  <div class="comparison" style="margin-top:14px;">
+    <div class="comp-col">
+      <h4>Current State</h4>
+      <p>Separate LMS + SIS</p>
+      <p style="font-size:10px;color:#999;">Moodle for learning, EduSYMS for admin — fragmented and duplicated.</p>
+    </div>
+    <div class="comp-vs">→</div>
+    <div class="comp-col comp-future">
+      <h4>Future State</h4>
+      <p><strong>Unified Academic Intelligence Platform</strong></p>
+      <p style="font-size:10px;color:#4a8313;">One system. All workflows. Full visibility.</p>
+    </div>
+  </div>
+
+  <div class="page-footer"><span>SAGMA x eduSYMS — Executive Proposal</span><span>Page 2</span></div>
+</div>
+
+<!-- ==================== PAGE 3: CHALLENGE + SCOPE INTRO ==================== -->
+<div class="page">
+  <div class="section-num">Section 3</div>
+  <div class="section-title">Scope of New Features</div>
+  <div class="section-divider"></div>
+  <p class="lead">The following features represent <strong>new and enhanced capabilities</strong> beyond the current EduSYMS implementation.</p>
+
+  <h3>3.1 Full LMS Capability (Moodle Replacement)</h3>
+  <p>EduSYMS will now include:</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">📚</div>
+      <h4>Content Delivery</h4>
+      <ul>
+        <li>Study material delivery (PDF, video, SCORM)</li>
+        <li>Controlled content release</li>
+        <li>Activity completion tracking</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">📝</div>
+      <h4>Assessments & Grading</h4>
+      <ul>
+        <li>Assignment & PQ submissions (PDF-based)</li>
+        <li>Tutor marking directly on documents</li>
+        <li>Auto-graded assessments</li>
+        <li>Gradebook & attempt tracking</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">This ensures full parity + enhancement over Moodle</div>
+
+  <h3 style="margin-top:18px;">3.2 Online Examination System (Advanced)</h3>
+  <p>A secure exam engine will be introduced:</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🔒</div>
+      <h4>Exam Security</h4>
+      <ul>
+        <li>Lockdown browser environment</li>
+        <li>No copy/paste enforcement</li>
+        <li>Randomised question banks</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤖</div>
+      <h4>AI Proctoring</h4>
+      <ul>
+        <li>Video + audio monitoring</li>
+        <li>Attempt logging and audit trails</li>
+        <li>Scheduled sessions (AM/PM/both)</li>
+        <li>Flexible exam windows</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">Supports SAGMA's move to fully online assessments</div>
+
+  <h3 style="margin-top:18px;">3.3 Academic Integrity Engine</h3>
+  <p>A fully automated integrity system:</p>
+  <div class="cards">
+    <div class="card">
+      <h4>Violation Handling</h4>
+      <ul>
+        <li>1st offence → Warning</li>
+        <li>2nd offence → Semester suspension</li>
+        <li>3rd offence → Expulsion</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Features</h4>
+      <ul>
+        <li>AI/plagiarism detection</li>
+        <li>Evidence storage</li>
+        <li>Appeal tracking</li>
+        <li>Automated sanctions across Registration, CANLIST, Proof of Registration, Statement of Results</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">Ensures compliance, auditability, and fairness</div>
+
+  <div class="page-footer"><span>SAGMA x eduSYMS — Executive Proposal</span><span>Page 3</span></div>
+</div>
+
+<!-- ==================== PAGE 4: MORE FEATURES ==================== -->
+<div class="page">
+  <h3>3.4 Qualification Verification Module</h3>
+  <p>Integration-ready verification system:</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">✅</div>
+      <h4>Verification</h4>
+      <ul>
+        <li>Consent-based verification requests</li>
+        <li>LexisNexis integration support</li>
+        <li>Tamper-proof PDF generation (hashed documents)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">📋</div>
+      <h4>Tracking</h4>
+      <ul>
+        <li>Verification history tracking</li>
+        <li>HR access (with consent)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">Enables trusted, verifiable academic records</div>
+
+  <h3 style="margin-top:18px;">3.5 Advanced Reporting & Intelligence Engine</h3>
+  <p>A powerful reporting engine covering:</p>
+  <div class="cards">
+    <div class="card">
+      <h4>Mandatory Reports</h4>
+      <ul>
+        <li>Module Marks (PQ + Exam split)</li>
+        <li>CANLIST</li>
+        <li>Proof of Registration</li>
+        <li>Statement of Results</li>
+        <li>Logbook/POE Evaluation</li>
+        <li>PQ Submission Sheets</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>New Intelligence Layer</h4>
+      <ul>
+        <li>Learner progression tracking</li>
+        <li>Eligibility detection (e.g. Advanced entry)</li>
+        <li>Performance analytics (70% thresholds)</li>
+        <li>Risk identification dashboards</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">Introduces "Vertical Intelligence" in reporting</div>
+
+  <h3 style="margin-top:18px;">3.6 Attendance & Examination Logistics Module</h3>
+  <p>New automated attendance system generated per exam sitting, grouped by venue, date, and session.</p>
+  <div class="cards">
+    <div class="card">
+      <h4>Data Fields</h4>
+      <ul>
+        <li>Student details & company/branch</li>
+        <li>Course & module</li>
+        <li>Exam date & session</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Features</h4>
+      <ul>
+        <li>Signature fields & invigilator verification</li>
+        <li>PDF export (print-ready)</li>
+        <li>QR/barcode-ready for future upgrades</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">Fully aligned with SAGMA's operational requirements</div>
+
+  <h3 style="margin-top:18px;">3.7 Logbook & Portfolio of Evidence (POE) System</h3>
+  <p>Digitised structured workflow:</p>
+  <ul>
+    <li>Task-based entries with evidence uploads</li>
+    <li>Weighted evaluation criteria: Layout, Information, Presentation, Sign-off</li>
+    <li>Tutor & Training Officer evaluation</li>
+    <li>Report output matching current formats</li>
+  </ul>
+
+  <div class="page-footer"><span>SAGMA x eduSYMS — Executive Proposal</span><span>Page 4</span></div>
+</div>
+
+<!-- ==================== PAGE 5: RBAC + COMMS + DASHBOARDS + MOBILE + AI ==================== -->
+<div class="page">
+  <h3>3.8 Role-Based Access Control (RBAC 2.0)</h3>
+  <p>Highly structured permissions system mirroring SAGMA's Mother/Father/Doctor model:</p>
+  <table>
+    <thead>
+      <tr><th>Role</th><th>Can View</th><th>Can Edit</th><th>Scope</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Admin</strong></td><td>All data, reports, integrity, verifications</td><td>Everything</td><td>Global</td></tr>
+      <tr><td><strong>Training Officer</strong> (Mother)</td><td>Branch's learners</td><td>Submit PQ/POE/logbook; raise integrity flag</td><td>Branch-only</td></tr>
+      <tr><td><strong>HR/L&D</strong> (Father)</td><td>Company's learners</td><td>Request verifications</td><td>Company-wide</td></tr>
+      <tr><td><strong>Finance</strong> (Doctor)</td><td>Finance data, registration, sanctions</td><td>Place/release billing holds</td><td>Company-wide</td></tr>
+      <tr><td><strong>Tutor</strong> (Teacher)</td><td>Assigned module learners</td><td>Grade PQs, mark assignments, evaluate logbook/POE</td><td>Module-specific</td></tr>
+      <tr><td><strong>Learner</strong></td><td>Own profile, results, integrity status</td><td>Submit uploads, appeals</td><td>Self</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin-top:14px;">3.9 Communication & Workflow Engine</h3>
+  <p>Replacing WhatsApp-based processes:</p>
+  <ul>
+    <li>Student query logging system with ticketing & escalation workflows</li>
+    <li>Tutor/admin assignment and status tracking</li>
+    <li>Full communication audit trail</li>
+  </ul>
+
+  <h3 style="margin-top:14px;">3.10 Dashboards & User Experience</h3>
+  <div class="cards cards-3">
+    <div class="card">
+      <div class="card-icon">🎓</div>
+      <h4>Student Dashboard</h4>
+      <ul><li>Progress tracking</li><li>Deadlines</li><li>Performance insights</li></ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏢</div>
+      <h4>Company Dashboard</h4>
+      <ul><li>Employee learner tracking</li><li>Compliance status</li></ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚙️</div>
+      <h4>Admin Dashboard</h4>
+      <ul><li>Full system analytics</li><li>Compliance monitoring</li></ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:14px;">3.11 Mobile App & Offline Capability</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">📱</div>
+      <h4>Mobile App (iOS + Android)</h4>
+      <p>Offline access to study materials & progress tracking. Sync when online.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧠</div>
+      <h4>3.12 AI Layer & Smart Assistant</h4>
+      <p>AI chatbot trained on SAGMA content. Student support, learning assistance, tutor support tools.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:14px;">3.13 Digital Student Identity & 3.14 Data Migration</h3>
+  <div class="cards">
+    <div class="card">
+      <h4>Digital Identity</h4>
+      <ul><li>Digital student cards</li><li>QR-based attendance</li><li>Wallet integration (Apple/Google)</li></ul>
+    </div>
+    <div class="card">
+      <h4>Data Migration</h4>
+      <ul><li>Full migration of legacy data</li><li>Historic courses retained for reporting</li><li>CSV ingestion pipeline</li><li>Data mapping validation session</li></ul>
+    </div>
+  </div>
+
+  <div class="page-footer"><span>SAGMA x eduSYMS — Executive Proposal</span><span>Page 5</span></div>
+</div>
+
+<!-- ==================== PAGE 6: IMPLEMENTATION ==================== -->
+<div class="page">
+  <div class="section-num">Section 4</div>
+  <div class="section-title">Implementation Approach</div>
+  <div class="section-divider"></div>
+  <p class="lead">Due to the scale, a <strong>phased rollout</strong> is recommended to reduce risk and ensure stability:</p>
+
+  <div class="phases">
+    <div class="phase">
+      <div class="phase-num">1</div>
+      <div class="phase-body">
+        <h4>Foundation</h4>
+        <p>Data migration, Core LMS (content + submissions), Role-based access</p>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-num">2</div>
+      <div class="phase-body">
+        <h4>Assessments</h4>
+        <p>Marking system, Auto-grading, Time limits & deadlines</p>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-num">3</div>
+      <div class="phase-body">
+        <h4>Exams</h4>
+        <p>Online exam engine, AI proctoring</p>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-num">4</div>
+      <div class="phase-body">
+        <h4>Reporting & Compliance</h4>
+        <p>Full report suite, Integrity engine, Verification module</p>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-num">5</div>
+      <div class="phase-body">
+        <h4>Advanced Features</h4>
+        <p>Mobile app, AI chatbot, Digital student cards</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-num" style="margin-top:24px;">Section 5</div>
+  <div class="section-title">Key Benefits to SAGMA</div>
+  <div class="section-divider"></div>
+
+  <div class="benefits-grid">
+    <div class="benefit-item">
+      <div class="benefit-check">✔</div>
+      <p><strong>One unified system</strong> — eliminates duplication across Moodle and EduSYMS</p>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-check">✔</div>
+      <p><strong>Reduced admin workload</strong> — automated workflows replace manual processes</p>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-check">✔</div>
+      <p><strong>Improved compliance</strong> — audit readiness with QCTO-aligned reporting</p>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-check">✔</div>
+      <p><strong>Enhanced student experience</strong> — modern, intuitive interface</p>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-check">✔</div>
+      <p><strong>Real-time visibility</strong> — intelligence-driven dashboards and analytics</p>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-check">✔</div>
+      <p><strong>Future-ready</strong> — AI-enabled platform with scalable architecture</p>
+    </div>
+  </div>
+
+  <div class="section-num" style="margin-top:24px;">Section 6</div>
+  <div class="section-title">Risks & Considerations</div>
+  <div class="section-divider"></div>
+  <ul>
+    <li>System scope is equivalent to a full LMS build</li>
+    <li>Data storage requirements (AI proctoring media)</li>
+    <li>Timeline sensitivity (ambitious target)</li>
+    <li>Dependency on structured rollout phases</li>
+  </ul>
+  <div class="note">These risks will be mitigated through phased delivery and governance</div>
+
+  <div class="page-footer"><span>SAGMA x eduSYMS — Executive Proposal</span><span>Page 6</span></div>
+</div>
+
+<!-- ==================== PAGE 7: PRICING TIERS ==================== -->
+<div class="page">
+  <div class="section-num">Section 6</div>
+  <div class="section-title">Choose Your Implementation Path</div>
+  <div class="section-divider"></div>
+  <p class="lead">Three options designed to match your pace, budget, and ambition:</p>
+
+  <div class="tier-grid">
+    <!-- Relaxed -->
+    <div class="tier">
+      <div class="tier-icon">🌿</div>
+      <div class="tier-name">Relaxed Rollout</div>
+      <div class="tier-tagline">Steady & cost-effective</div>
+      <div class="tier-timeline">20–24 Weeks</div>
+      <div class="tier-approach">Sequential phases — one at a time</div>
+      <div class="tier-phases">
+        <div class="tier-phase-row"><span class="tier-phase-name">Phase 1: Data Migration & Setup</span><span class="tier-phase-cost">R35,000</span></div>
+        <div class="tier-phase-row"><span class="tier-phase-name">Phase 2: LMS Core & Submissions</span><span class="tier-phase-cost">R85,000</span></div>
+        <div class="tier-phase-row"><span class="tier-phase-name">Phase 3: Assessments & Marking</span><span class="tier-phase-cost">R55,000</span></div>
+        <div class="tier-phase-row"><span class="tier-phase-name">Phase 4: Online Exams & Proctoring</span><span class="tier-phase-cost">R95,000</span></div>
+        <div class="tier-phase-row"><span class="tier-phase-name">Phase 5: Reporting & Compliance</span><span class="tier-phase-cost">R65,000</span></div>
+        <div class="tier-phase-row"><span class="tier-phase-name">Phase 6: AI, Mobile & MillMath</span><span class="tier-phase-cost">R110,000</span></div>
+      </div>
+      <div class="tier-total">
+        <div class="tier-total-label">Total Development</div>
+        <div class="tier-total-amount">R445,000</div>
+      </div>
+      <ul class="tier-perks">
+        <li>Predictable monthly spend</li>
+        <li>Low team overhead</li>
+        <li>Phased user adoption</li>
+        <li>Risk-mitigated rollout</li>
+      </ul>
+    </div>
+
+    <!-- Balanced -->
+    <div class="tier tier-featured">
+      <div class="tier-badge">BEST VALUE</div>
+      <div class="tier-icon">⚡</div>
+      <div class="tier-name">Balanced Build</div>
+      <div class="tier-tagline">Best value — speed meets savings</div>
+      <div class="tier-timeline">14–16 Weeks</div>
+      <div class="tier-approach">Staggered parallel — 2-3 phases at a time</div>
+      <div class="tier-phases">
+        <div class="tier-phase-row"><span class="tier-phase-name">Phase 1: Data Migration & Setup</span><span class="tier-phase-cost">R48,000</span></div>
+        <div class="tier-phase-row"><span class="tier-phase-name">Phase 2: LMS Core & Submissions</span><span class="tier-phase-cost">R115,000</span></div>
+        <div class="tier-phase-row"><span class="tier-phase-name">Phase 3: Assessments & Marking</span><span class="tier-phase-cost">R72,000</span></div>
+        <div class="tier-phase-row"><span class="tier-phase-name">Phase 4: Online Exams & Proctoring</span><span class="tier-phase-cost">R135,000</span></div>
+        <div class="tier-phase-row"><span class="tier-phase-name">Phase 5: Reporting & Compliance</span><span class="tier-phase-cost">R85,000</span></div>
+        <div class="tier-phase-row"><span class="tier-phase-name">Phase 6: AI, Mobile & MillMath</span><span class="tier-phase-cost">R155,000</span></div>
+      </div>
+      <div class="tier-total">
+        <div class="tier-total-label">Total Development</div>
+        <div class="tier-total-amount">R610,000</div>
+      </div>
+      <ul class="tier-perks">
+        <li>Faster time-to-value</li>
+        <li>Optimised team allocation</li>
+        <li>Parallel workstreams</li>
+        <li>Priority SLA (8hr response)</li>
+        <li>Bi-weekly progress demos</li>
+      </ul>
+    </div>
+
+    <!-- Expedited -->
+    <div class="tier">
+      <div class="tier-badge">FASTEST</div>
+      <div class="tier-icon">🚀</div>
+      <div class="tier-name">Expedited Launch</div>
+      <div class="tier-tagline">Maximum speed, full team</div>
+      <div class="tier-timeline">8–10 Weeks</div>
+      <div class="tier-approach">All 6 phases simultaneously</div>
+      <div class="tier-phases">
+        <div class="tier-phase-row"><span class="tier-phase-name">Phase 1: Data Migration & Setup</span><span class="tier-phase-cost">R65,000</span></div>
+        <div class="tier-phase-row"><span class="tier-phase-name">Phase 2: LMS Core & Submissions</span><span class="tier-phase-cost">R145,000</span></div>
+        <div class="tier-phase-row"><span class="tier-phase-name">Phase 3: Assessments & Marking</span><span class="tier-phase-cost">R95,000</span></div>
+        <div class="tier-phase-row"><span class="tier-phase-name">Phase 4: Online Exams & Proctoring</span><span class="tier-phase-cost">R175,000</span></div>
+        <div class="tier-phase-row"><span class="tier-phase-name">Phase 5: Reporting & Compliance</span><span class="tier-phase-cost">R115,000</span></div>
+        <div class="tier-phase-row"><span class="tier-phase-name">Phase 6: AI, Mobile & MillMath</span><span class="tier-phase-cost">R210,000</span></div>
+      </div>
+      <div class="tier-total">
+        <div class="tier-total-label">Total Development</div>
+        <div class="tier-total-amount">R805,000</div>
+      </div>
+      <ul class="tier-perks">
+        <li>Fastest go-live</li>
+        <li>Dedicated team per phase</li>
+        <li>Daily standups & demos</li>
+        <li>Priority SLA (4hr response)</li>
+        <li>Post-launch optimisation sprint</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note">All tiers include the same full feature set — the difference is speed and team allocation.</div>
+
+  <div class="page-footer"><span>SAGMA x eduSYMS — Executive Proposal</span><span>Page 7</span></div>
+</div>
+
+<!-- ==================== PAGE 8: KANBAN + RETAINER ==================== -->
+<div class="page">
+  <div class="section-num">Section 6 (continued)</div>
+  <div class="section-title">Expedited Implementation Kanban</div>
+  <div class="section-divider"></div>
+  <p>All phases running simultaneously — fastest path to go-live:</p>
+
+  <div class="kanban">
+    <div class="kanban-header">
+      <h4>Simultaneous Project Kanban</h4>
+      <p>All phases running in parallel with dedicated development resources</p>
+    </div>
+    <div class="kanban-weeks">
+      <div class="kanban-wk">Wk 1-2</div><div class="kanban-wk">Wk 3-4</div><div class="kanban-wk">Wk 5-6</div><div class="kanban-wk">Wk 7-8</div><div class="kanban-wk">Wk 9-10</div>
+    </div>
+    <div class="kanban-row">
+      <div class="kanban-label"><strong>Phase 1</strong><span>Data Migration & Setup</span></div>
+      <div class="kanban-track">
+        <div class="kanban-cell active" style="background:#90c23b;">2 Engineers</div>
+        <div class="kanban-cell active" style="background:#90c23b;">2 Engineers</div>
+        <div class="kanban-cell"></div><div class="kanban-cell"></div><div class="kanban-cell"></div>
+      </div>
+    </div>
+    <div class="kanban-row">
+      <div class="kanban-label"><strong>Phase 2</strong><span>LMS Core & Submissions</span></div>
+      <div class="kanban-track">
+        <div class="kanban-cell active" style="background:#7ab32e;">3 Eng</div>
+        <div class="kanban-cell active" style="background:#7ab32e;">3 Eng</div>
+        <div class="kanban-cell active" style="background:#7ab32e;">3 Eng</div>
+        <div class="kanban-cell"></div><div class="kanban-cell"></div>
+      </div>
+    </div>
+    <div class="kanban-row">
+      <div class="kanban-label"><strong>Phase 3</strong><span>Assessments & Marking</span></div>
+      <div class="kanban-track">
+        <div class="kanban-cell"></div>
+        <div class="kanban-cell active" style="background:#6aa325;">2 Eng</div>
+        <div class="kanban-cell active" style="background:#6aa325;">2 Eng</div>
+        <div class="kanban-cell"></div><div class="kanban-cell"></div>
+      </div>
+    </div>
+    <div class="kanban-row">
+      <div class="kanban-label"><strong>Phase 4</strong><span>Online Exams & Proctoring</span></div>
+      <div class="kanban-track">
+        <div class="kanban-cell"></div>
+        <div class="kanban-cell active" style="background:#5a931c;">3 Eng+AI</div>
+        <div class="kanban-cell active" style="background:#5a931c;">3 Eng+AI</div>
+        <div class="kanban-cell active" style="background:#5a931c;">3 Eng+AI</div>
+        <div class="kanban-cell"></div>
+      </div>
+    </div>
+    <div class="kanban-row">
+      <div class="kanban-label"><strong>Phase 5</strong><span>Reporting & Compliance</span></div>
+      <div class="kanban-track">
+        <div class="kanban-cell"></div><div class="kanban-cell"></div>
+        <div class="kanban-cell active" style="background:#4a8313;">2 Eng+DA</div>
+        <div class="kanban-cell active" style="background:#4a8313;">2 Eng+DA</div>
+        <div class="kanban-cell"></div>
+      </div>
+    </div>
+    <div class="kanban-row">
+      <div class="kanban-label"><strong>Phase 6</strong><span>AI, Mobile & MillMath</span></div>
+      <div class="kanban-track">
+        <div class="kanban-cell"></div><div class="kanban-cell"></div>
+        <div class="kanban-cell active" style="background:#3a730a;">4 Eng+AI</div>
+        <div class="kanban-cell active" style="background:#3a730a;">4 Eng+AI</div>
+        <div class="kanban-cell active" style="background:#3a730a;">4 Eng+AI</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Post Go-Live: Monthly Retainer</h3>
+  <div class="retainer-box">
+    <h4>Ongoing Support, Maintenance & Updates</h4>
+    <div class="retainer-price">R13,650<span class="retainer-period"> / month</span></div>
+    <p style="font-size:10px; color:#666; margin:6px 0 0;">After go-live, ongoing support, maintenance, updates, and SLA-backed uptime — all covered under a single monthly retainer.</p>
+    <div class="retainer-features">
+      <span class="retainer-feat">Bug fixes & patches</span>
+      <span class="retainer-feat">Feature updates</span>
+      <span class="retainer-feat">Performance monitoring</span>
+      <span class="retainer-feat">Security updates</span>
+      <span class="retainer-feat">SLA-backed uptime</span>
+      <span class="retainer-feat">Priority support</span>
+    </div>
+  </div>
+
+  <div class="page-footer"><span>SAGMA x eduSYMS — Executive Proposal</span><span>Page 8</span></div>
+</div>
+
+<!-- ==================== PAGE 9: NEXT STEPS + CONCLUSION ==================== -->
+<div class="page">
+  <div class="section-num">Section 7</div>
+  <div class="section-title">Next Steps</div>
+  <div class="section-divider"></div>
+
+  <div class="phases">
+    <div class="phase">
+      <div class="phase-num">1</div>
+      <div class="phase-body">
+        <h4>Confirm Proposal Approval</h4>
+        <p>Review and sign off on the scope, features, and implementation plan.</p>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-num">2</div>
+      <div class="phase-body">
+        <h4>Schedule Joint Data Mapping Session</h4>
+        <p>Lovemore + Yolanda + Elmien — walk through field mapping, tutor allocations, and system setup.</p>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-num">3</div>
+      <div class="phase-body">
+        <h4>Finalise Configuration</h4>
+        <p>Tutor allocations, course structures, migration mappings.</p>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-num">4</div>
+      <div class="phase-body">
+        <h4>Begin Phase 1 Implementation</h4>
+        <p>Kick off Foundation phase with data migration and core LMS.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-num" style="margin-top:28px;">Section 8</div>
+  <div class="section-title">Conclusion</div>
+  <div class="section-divider"></div>
+
+  <p class="lead">This proposal positions EduSYMS as <strong>a complete Academic Operating System for SAGMA.</strong></p>
+
+  <p>It not only replaces Moodle but introduces:</p>
+  <ul>
+    <li><strong>Intelligence</strong> — AI-powered insights, chatbot, and analytics</li>
+    <li><strong>Automation</strong> — workflows that eliminate manual processes</li>
+    <li><strong>Compliance</strong> — QCTO-aligned reporting and integrity tracking</li>
+    <li><strong>Scalability</strong> — future-proof architecture built on Cloudflare + Laravel</li>
+  </ul>
+
+  <div class="goal" style="margin-top:16px; text-align:center;">Delivering a world-class, future-proof digital learning ecosystem</div>
+
+  <div class="cta-box">
+    <h3>Ready to Transform SAGMA's Digital Future?</h3>
+    <p style="margin-bottom:12px;">Let's schedule a session to align requirements and begin implementation.</p>
+    <div class="contact-line"><strong>Lovemore Chanengeta</strong> — Founder & CTO</div>
+    <div class="contact-line">founder@edusyms.com &nbsp;|&nbsp; 012 881 7331</div>
+    <div class="contact-line">1 Amarand Ave, Menlyn, Pretoria, 0010</div>
+  </div>
+
+  <div class="page-footer"><span>SAGMA x eduSYMS — Executive Proposal</span><span>Page 9</span></div>
+</div>
+
+</body>
+</html>

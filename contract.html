@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAGMA x eduSYMS - Digital Service Agreement</title>
+    <meta name="description" content="Digital service agreement between SAGMA and eduSYMS for platform migration and implementation">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/src/styles/globals.css?v=1.3.0">
+    <link rel="stylesheet" href="/src/styles/components.css?v=1.3.0">
+    
+    <!-- Signature Pad CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.min.css">
+    
+    <style>
+        .contract-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: white;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .contract-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #90c23b;
+        }
+        
+        .contract-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+        
+        .contract-subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .parties-section {
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .party-card {
+            background: #f8f9fb;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        
+        .party-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #4a8313;
+            margin-bottom: 15px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin: 30px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #90c23b;
+        }
+        
+        .clause {
+            margin-bottom: 20px;
+        }
+        
+        .clause-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+        }
+        
+        .clause-content {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 10px;
+        }
+        
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .pricing-table th {
+            background: #4a8313;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .pricing-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .pricing-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .pricing-table tr:nth-child(even) {
+            background: #f8f9fb;
+        }
+        
+        .signature-section {
+            margin-top: 50px;
+            padding: 30px;
+            background: #f8f9fb;
+            border: 2px solid #90c23b;
+            border-radius: 12px;
+        }
+        
+        .signature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        
+        .signature-field {
+            background: white;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .signature-field.signed {
+            border-color: #4a8313;
+            border-style: solid;
+        }
+        
+        .signature-label {
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+        
+        .signature-canvas {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+            cursor: crosshair;
+            touch-action: none;
+        }
+        
+        .signature-actions {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .btn-sign {
+            background: #4a8313;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            transition: background 0.3s ease;
+        }
+        
+        .btn-sign:hover {
+            background: #5a9318;
+        }
+        
+        .btn-clear {
+            background: #666;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .btn-clear:hover {
+            background: #777;
+        }
+        
+        .signature-date {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .action-buttons {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+        
+        .action-btn {
+            background: #4a8313;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 4px 12px rgba(74, 131, 19, 0.3);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .action-btn:hover {
+            background: #5a9318;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(74, 131, 19, 0.4);
+        }
+        
+        .action-btn.secondary {
+            background: #666;
+            box-shadow: 0 4px 12px rgba(102, 102, 102, 0.3);
+        }
+        
+        .action-btn.secondary:hover {
+            background: #777;
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #1a1a2e;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            background: #fff;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #4a8313;
+            box-shadow: 0 0 0 2px rgba(74, 131, 19, 0.2);
+        }
+        
+        .form-input::placeholder {
+            color: #666;
+        }
+        
+        .status-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #4a8313;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+        }
+        
+        .status-indicator.show {
+            display: flex;
+        }
+        
+        .status-indicator.error {
+            background: #dc3545;
+        }
+        
+        .status-indicator.success {
+            background: #28a745;
+        }
+        
+        @media (max-width: 768px) {
+            .parties-section,
+            .signature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                position: relative;
+                top: auto;
+                right: auto;
+                flex-direction: row;
+                justify-content: center;
+                margin: 20px 0;
+            }
+            
+            .contract-container {
+                padding: 20px 15px;
+            }
+        }
+        
+        .print-header {
+            display: none;
+        }
+        
+        @media print {
+            .action-buttons,
+            .modal-overlay,
+            .status-indicator {
+                display: none !important;
+            }
+            
+            .print-header {
+                display: block;
+                text-align: center;
+                margin-bottom: 20px;
+            }
+            
+            .signature-field {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contract-container">
+        <!-- Print Header -->
+        <div class="print-header">
+            <h1>SAGMA x eduSYMS Digital Service Agreement</h1>
+            <p>Generated on: <span id="print-date"></span></p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="action-btn" onclick="shareContract()">📤 Share</button>
+            <button class="action-btn" onclick="downloadPDF()">📄 Download PDF</button>
+            <button class="action-btn secondary" onclick="window.print()">🖨️ Print</button>
+        </div>
+
+        <!-- Contract Header -->
+        <div class="contract-header">
+            <div class="contract-title">Digital Service Agreement</div>
+            <div class="contract-subtitle">Between SAGMA and eduSYMS for Platform Migration and Implementation</div>
+            <div style="margin-top: 15px;">
+                <strong>Contract ID:</strong> <span id="contract-id">SAGMA-EDUSYMS-2024-001</span><br>
+                <strong>Date:</strong> <span id="contract-date"></span><br>
+                <strong>Version:</strong> 1.0
+            </div>
+        </div>
+
+        <!-- Parties Section -->
+        <div class="section-title">Parties</div>
+        <div class="parties-section">
+            <div class="party-card">
+                <div class="party-title">CLIENT: SAGMA</div>
+                <div><strong>Registered Name:</strong> South African Grain and Oilseeds Trade Association</div>
+                <div><strong>Registration Number:</strong> 1990/004321/08</div>
+                <div><strong>Head Office:</strong> AGRI-Hub Office Park, Block A, 477 Witherite Street, The Willows, Pretoria, 0081</div>
+                <div><strong>Cape Town Satellite Office:</strong> 15 Rose Close, Oude Westhof, Bellville, Western Cape, 7530</div>
+                <div><strong>Contact Persons:</strong></div>
+                <div style="margin-left: 20px;">
+                    <div><strong>Elmien Bussiahn</strong> - Course Administrator</div>
+                    <div>Phone: +27 (0)12 663 1660 (office)</div>
+                    <div>Mobile: +27 (0)60 643 0453</div>
+                    <div>E-mail: info@sagma.co.za / elmien@sagma.co.za</div>
+                </div>
+                <div style="margin-left: 20px; margin-top: 10px;">
+                    <div><strong>Yolanda Geldenhuys</strong> - Training Executive</div>
+                    <div>Phone: +27 (0)12 663 1660 (office)</div>
+                    <div>Mobile: +27 (0)64 650 2550</div>
+                    <div>E-mail: yolanda@sagma.co.za</div>
+                </div>
+                <div><strong>Representative:</strong> <span id="sagma-rep">_________________________</span></div>
+            </div>
+            <div class="party-card">
+                <div class="party-title">SERVICE PROVIDER: eduSYMS</div>
+                <div><strong>Registered Name:</strong> eduSYMS (Pty) Ltd</div>
+                <div><strong>Registration Number:</strong> 2018/481405/07</div>
+                <div><strong>Physical Address:</strong> 1 Amarand Ave, Menlyn, Pretoria, 0010</div>
+                <div><strong>Postal Address:</strong> P.O. BOX 39416, FAERIE GLEN 0043</div>
+                <div><strong>Representative:</strong> <span id="edusyms-rep">_________________________</span></div>
+                <div><strong>Email:</strong> contracts@edusyms.com</div>
+                <div><strong>Phone:</strong> 012 881 7331</div>
+            </div>
+        </div>
+
+        <!-- Project Scope -->
+        <div class="section-title">1. Project Scope & Deliverables</div>
+        <div class="clause">
+            <div class="clause-title">1.1 Platform Migration</div>
+            <div class="clause-content">
+                eduSYMS shall migrate SAGMA's current Moodle-based learning management system to the eduSYMS unified academic platform, including all existing data, courses, user accounts, and historical records.
+            </div>
+        </div>
+        <div class="clause">
+            <div class="clause-title">1.2 Platform Features</div>
+            <div class="clause-content">
+                The migrated platform shall include: Student Information System, Learning Management, Assessment & Exams with AI proctoring, Reporting & Analytics, Academic Integrity tools, Mobile & Offline capabilities, and MillMath Intelligence Layer.
+            </div>
+        </div>
+        <div class="clause">
+            <div class="clause-title">1.3 Implementation Approach</div>
+            <div class="clause-content">
+                Smart Launch implementation with staggered parallel phases over 14-16 weeks, with 2-3 phases running concurrently to optimize timeline while maintaining quality.
+            </div>
+        </div>
+
+        <!-- Financial Terms -->
+        <div class="section-title">2. Financial Terms</div>
+        <div class="clause">
+            <div class="clause-title">2.1 Total Investment</div>
+            <div class="clause-content">
+                The total project investment is <strong>R445,000</strong> (Four Hundred Forty-Five Thousand Rand), payable in four equal installments as outlined below.
+            </div>
+        </div>
+        
+        <table class="pricing-table">
+            <thead>
+                <tr>
+                    <th>Payment Phase</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Due Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Payment 1</td>
+                    <td>Project Kickoff (Phase 1-2)</td>
+                    <td><strong>R111,250</strong></td>
+                    <td>Upon contract signing</td>
+                </tr>
+                <tr>
+                    <td>Payment 2</td>
+                    <td>Week 4 Milestone (Phase 3-4)</td>
+                    <td><strong>R111,250</strong></td>
+                    <td>Week 4 of project</td>
+                </tr>
+                <tr>
+                    <td>Payment 3</td>
+                    <td>Week 8 Milestone (Phase 5-6)</td>
+                    <td><strong>R111,250</strong></td>
+                    <td>Week 8 of project</td>
+                </tr>
+                <tr>
+                    <td>Payment 4</td>
+                    <td>Final Delivery & Go-Live</td>
+                    <td><strong>R111,250</strong></td>
+                    <td>Upon platform go-live</td>
+                </tr>
+                <tr>
+                    <td colspan="3"><strong>Total Project Investment</strong></td>
+                    <td><strong>R445,000</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="clause">
+            <div class="clause-title">2.2 Monthly Retainer</div>
+            <div class="clause-content">
+                Post go-live, a monthly retainer of <strong>R13,650</strong> covers ongoing support, maintenance, security updates, performance monitoring, 99.9% uptime SLA, priority support, monthly health reports, minor feature enhancements, and backup & disaster recovery.
+            </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="section-title">3. Project Timeline</div>
+        <div class="clause">
+            <div class="clause-title">3.1 Duration</div>
+            <div class="clause-content">
+                The project shall be completed within 14-16 weeks from the commencement date, with the following phase breakdown:
+            </div>
+        </div>
+        
+        <table class="pricing-table">
+            <thead>
+                <tr>
+                    <th>Phase</th>
+                    <th>Description</th>
+                    <th>Duration</th>
+                    <th>Cost</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Phase 1</td>
+                    <td>Data Migration & Setup</td>
+                    <td>Weeks 1-4</td>
+                    <td>R35,000</td>
+                </tr>
+                <tr>
+                    <td>Phase 2</td>
+                    <td>LMS Core & Submissions</td>
+                    <td>Weeks 1-6</td>
+                    <td>R85,000</td>
+                </tr>
+                <tr>
+                    <td>Phase 3</td>
+                    <td>Assessments & Marking</td>
+                    <td>Weeks 2-8</td>
+                    <td>R55,000</td>
+                </tr>
+                <tr>
+                    <td>Phase 4</td>
+                    <td>Online Exams & Proctoring</td>
+                    <td>Weeks 3-10</td>
+                    <td>R95,000</td>
+                </tr>
+                <tr>
+                    <td>Phase 5</td>
+                    <td>Reporting & Compliance</td>
+                    <td>Weeks 4-12</td>
+                    <td>R65,000</td>
+                </tr>
+                <tr>
+                    <td>Phase 6</td>
+                    <td>AI, Mobile & MillMath</td>
+                    <td>Weeks 4-16</td>
+                    <td>R110,000</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Terms & Conditions -->
+        <div class="section-title">4. Terms & Conditions</div>
+        <div class="clause">
+            <div class="clause-title">4.1 Acceptance Criteria</div>
+            <div class="clause-content">
+                Project deliverables shall be considered complete when all specified features are functional, tested, and approved by SAGMA's designated representatives. Acceptance shall be confirmed in writing within 5 business days of delivery.
+            </div>
+        </div>
+        
+        <div class="clause">
+            <div class="clause-title">4.2 Confidentiality</div>
+            <div class="clause-content">
+                Both parties agree to maintain confidentiality of all proprietary information, trade secrets, and business data shared during the project. This obligation extends for 5 years post-termination.
+            </div>
+        </div>
+        
+        <div class="clause">
+            <div class="clause-title">4.3 Intellectual Property</div>
+            <div class="clause-content">
+                All custom-developed code, designs, and intellectual property created specifically for SAGMA shall become the property of SAGMA upon final payment. eduSYMS retains rights to its core platform technology and reusable components.
+            </div>
+        </div>
+        
+        <div class="clause">
+            <div class="clause-title">4.4 Support & Maintenance</div>
+            <div class="clause-content">
+                eduSYMS provides 99.9% uptime SLA, priority support (8-hour response time), monthly health reports, and continuous security updates as part of the monthly retainer agreement.
+            </div>
+        </div>
+        
+        <div class="clause">
+            <div class="clause-title">4.5 Termination</div>
+            <div class="clause-content">
+                Either party may terminate this agreement with 30 days written notice. In case of termination, SAGMA shall compensate eduSYMS for work completed to date, and eduSYMS shall deliver all completed work and data.
+            </div>
+        </div>
+
+        <!-- Signatures Section -->
+        <div class="signature-section">
+            <div class="section-title" style="margin-top: 0;">5. Signatures</div>
+            <p style="margin-bottom: 20px;">This agreement is executed in duplicate, with each party retaining an original signed copy.</p>
+            
+            <div class="signature-grid">
+                <div class="signature-field" id="sagma-signature-field">
+                    <div class="signature-label">SAGMA Representative Signature</div>
+                    <canvas class="signature-canvas" id="sagma-canvas" width="300" height="150"></canvas>
+                    <div class="signature-actions">
+                        <button class="btn-sign" onclick="signContract('sagma')">Sign</button>
+                        <button class="btn-clear" onclick="clearSignature('sagma')">Clear</button>
+                    </div>
+                    <div class="signature-date">
+                        <strong>Name:</strong> <span id="sagma-signer-name">_________________________</span><br>
+                        <strong>Title:</strong> <span id="sagma-signer-title">_________________________</span><br>
+                        <strong>Date:</strong> <span id="sagma-signature-date">_________________________</span>
+                    </div>
+                </div>
+                
+                <div class="signature-field" id="edusyms-signature-field">
+                    <div class="signature-label">eduSYMS Representative Signature</div>
+                    <canvas class="signature-canvas" id="edusyms-canvas" width="300" height="150"></canvas>
+                    <div class="signature-actions">
+                        <button class="btn-sign" onclick="signContract('edusyms')">Sign</button>
+                        <button class="btn-clear" onclick="clearSignature('edusyms')">Clear</button>
+                    </div>
+                    <div class="signature-date">
+                        <strong>Name:</strong> <span id="edusyms-signer-name">_________________________</span><br>
+                        <strong>Title:</strong> <span id="edusyms-signer-title">_________________________</span><br>
+                        <strong>Date:</strong> <span id="edusyms-signature-date">_________________________</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share Modal -->
+    <div class="modal-overlay" id="share-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('share-modal')">&times;</button>
+            <div class="modal-title">Share Contract</div>
+            
+            <div class="form-group">
+                <label class="form-label">Recipient Email</label>
+                <input type="email" class="form-input" id="share-email" placeholder="Enter email address">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">WhatsApp Number (Optional)</label>
+                <input type="tel" class="form-input" id="share-whatsapp" placeholder="+27 76 263 6000">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Message (Optional)</label>
+                <textarea class="form-input" id="share-message" rows="3" placeholder="Add a personal message...">Please find attached the SAGMA x eduSYMS Digital Service Agreement for your review and signature.</textarea>
+            </div>
+            
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="action-btn" onclick="sendViaEmail()">📧 Send Email</button>
+                <button class="action-btn" onclick="sendViaWhatsApp()">💬 Send WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signer Info Modal -->
+    <div class="modal-overlay" id="signer-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('signer-modal')">&times;</button>
+            <div class="modal-title">Signer Information</div>
+            
+            <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-input" id="signer-name" placeholder="Enter your full name">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Title/Position</label>
+                <input type="text" class="form-input" id="signer-title" placeholder="Enter your title/position">
+            </div>
+            
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="action-btn" onclick="confirmSigner()">✓ Confirm & Sign</button>
+                <button class="action-btn secondary" onclick="closeModal('signer-modal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Indicator -->
+    <div class="status-indicator" id="status-indicator">
+        <span id="status-message">Processing...</span>
+    </div>
+
+    <!-- Signature Pad JS -->
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+    <!-- html2canvas for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <script src="/src/contract-manager.js"></script>
+</body>
+</html>

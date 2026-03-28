@@ -1,0 +1,13 @@
+name = "sagma-edusyms-proposal"
+main = "workers/index.js"
+compatibility_date = "2024-01-01"
+
+[env.production]
+name = "sagma-edusyms-proposal"
+
+[[env.production.routes]]
+pattern = "api.sagma-proposal.edusyms.com/*"
+zone_name = "sagma-proposal.edusyms.com"
+
+[env.production.vars]
+ENVIRONMENT = "production"

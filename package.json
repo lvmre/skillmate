@@ -1,0 +1,25 @@
+{
+  "name": "sagma-edusyms-proposal",
+  "version": "1.0.0",
+  "description": "Premium proposal website for SAGMA x eduSYMS migration",
+  "main": "src/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve . -l 3000",
+    "build": "echo 'Static site - no build required'",
+    "deploy": "wrangler pages dev",
+    "worker:dev": "wrangler dev"
+  },
+  "keywords": [
+    "proposal",
+    "education",
+    "migration",
+    "cloudflare"
+  ],
+  "author": "eduSYMS",
+  "license": "MIT",
+  "devDependencies": {
+    "puppeteer": "^24.40.0",
+    "wrangler": "^3.0.0"
+  }
+}
